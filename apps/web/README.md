@@ -5,7 +5,7 @@ Encurtador de URLs moderno e descolado, feito para o público jovem brasileiro. 
 ## 🎯 Conceito
 
 "Brota lá..." - Todo slug gerado completa naturalmente essa frase:
-- `brota.la/nos-anos-80` (vídeo retrô)
+- `brota.la/na-festa-da-carol` (vídeo retrô)
 - `brota.la/na-promo` (oferta)
 - `brota.la/no-insta` (perfil social)
 - `brota.la/comigo` (convite)

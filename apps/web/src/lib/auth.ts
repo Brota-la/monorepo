@@ -152,6 +152,14 @@ export const {
 
       return true
     },
+    async redirect({ url, baseUrl }) {
+      // Se a URL já é absoluta e é do nosso domínio, usa ela
+      if (url.startsWith(baseUrl)) return url
+      // Se começa com /, assume que é relativa ao nosso domínio
+      if (url.startsWith('/')) return `${baseUrl}${url}`
+      // Senão, redireciona para o dashboard
+      return `${baseUrl}/dashboard`
+    },
   },
   session: {
     strategy: "database",

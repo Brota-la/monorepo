@@ -35,7 +35,7 @@
 ### 1. Slugs Inteligentes em Português
 ```
 ❌ Outros: brota.la/x4k9z
-✅ Brota.la: brota.la/nos-anos-80
+✅ Brota.la: brota.la/na-festa-da-carol
 ```
 
 **Como funciona**:

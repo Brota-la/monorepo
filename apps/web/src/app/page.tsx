@@ -49,7 +49,7 @@ export default function HomePage() {
               <p className="text-sm text-gray-600 mb-2">Exemplo de resultado:</p>
               <div className="flex items-center justify-between">
                 <code className="text-lg font-mono text-green-700">
-                  brota.la/nos-anos-80
+                  brota.la/na-festa-da-carol
                 </code>
                 <button className="text-sm text-green-600 hover:text-green-700 font-medium">
                   Copiar

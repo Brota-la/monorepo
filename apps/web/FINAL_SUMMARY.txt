@@ -162,7 +162,7 @@ Dificuldade: ⭐⭐⭐ Precisa saber Git
 └──────────────────────────────────────────────────────────────────────┘
 
 🌱 Slugs Inteligentes em Português
-   brota.la/nos-anos-80 (não x4k9z)
+   brota.la/na-festa-da-carol (não x4k9z)
    • Auto-geração baseada em conteúdo
    • Completa "brota lá..."
    • Hash único de 4 caracteres
