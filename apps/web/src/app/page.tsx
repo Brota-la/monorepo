@@ -4,6 +4,14 @@ export default function HomePage() {
       <div className="container mx-auto px-4 py-20">
         {/* Header */}
         <header className="text-center mb-16">
+          <div className="flex justify-end mb-4">
+            <a
+              href="/login"
+              className="px-6 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors"
+            >
+              Entrar
+            </a>
+          </div>
           <h1 className="text-6xl font-bold text-gray-900 mb-4">
             🌱 Brota.la
           </h1>
