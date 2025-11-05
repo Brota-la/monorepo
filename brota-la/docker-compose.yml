@@ -1,0 +1,119 @@
+version: '3.9'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:14-alpine
+    container_name: brota-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: brota
+      POSTGRES_PASSWORD: brota_dev_password
+      POSTGRES_DB: brotala
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U brota -d brotala"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - brota-network
+
+  # Redis Cache (opcional mas recomendado)
+  redis:
+    image: redis:7-alpine
+    container_name: brota-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - brota-network
+
+  # Next.js Application
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: brota-web
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # Database
+      DATABASE_URL: postgresql://brota:brota_dev_password@postgres:5432/brotala?schema=public
+      
+      # Redis
+      REDIS_URL: redis://redis:6379
+      
+      # NextAuth
+      NEXTAUTH_URL: http://localhost:3000
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:-change-me-in-production}
+      
+      # OAuth Providers (configure no .env)
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET}
+      APPLE_ID: ${APPLE_ID}
+      APPLE_SECRET: ${APPLE_SECRET}
+      FACEBOOK_CLIENT_ID: ${FACEBOOK_CLIENT_ID}
+      FACEBOOK_CLIENT_SECRET: ${FACEBOOK_CLIENT_SECRET}
+      
+      # Security
+      IP_SALT: ${IP_SALT:-change-me-in-production}
+      
+      # App Config
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      NEXT_PUBLIC_APP_NAME: Brota.la
+      
+      # Node
+      NODE_ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - brota-network
+    volumes:
+      # Hot reload para desenvolvimento
+      - .:/app
+      - /app/node_modules
+      - /app/.next
+    command: sh -c "npx prisma db push && npm run dev"
+
+  # Prisma Studio (GUI para o banco de dados)
+  prisma-studio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: brota-prisma-studio
+    restart: unless-stopped
+    ports:
+      - "5555:5555"
+    environment:
+      DATABASE_URL: postgresql://brota:brota_dev_password@postgres:5432/brotala?schema=public
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - brota-network
+    command: npx prisma studio
+
+networks:
+  brota-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local

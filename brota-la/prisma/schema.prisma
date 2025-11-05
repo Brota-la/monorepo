@@ -1,0 +1,357 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// AUTH & USERS
+// ============================================
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  provider      String?   // google, apple, instagram
+  
+  // BrotaCoins System
+  coins         Int       @default(100) // Bônus inicial
+  totalEarned   Int       @default(100)
+  totalSpent    Int       @default(0)
+  streak        Int       @default(0)
+  lastLogin     DateTime?
+  
+  // Referral System
+  referralCode  String    @unique @default(cuid())
+  referredBy    String?
+  invitesLeft   Int       @default(5) // Máximo 5 convites
+  
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  // Relations
+  accounts      Account[]
+  sessions      Session[]
+  urls          Url[]
+  coinHistory   CoinTransaction[]
+  referrals     User[]    @relation("UserReferrals")
+  referrer      User?     @relation("UserReferrals", fields: [referredBy], references: [id])
+  
+  @@index([email])
+  @@index([referralCode])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ============================================
+// URLS & REDIRECTS
+// ============================================
+
+model Url {
+  id              String    @id @default(cuid())
+  slug            String    @unique // brota.la/slug
+  
+  // URLs de destino (suporta A/B testing)
+  destinations    Destination[]
+  
+  // Ownership
+  userId          String?   // Null = anônimo
+  user            User?     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  isAnonymous     Boolean   @default(false)
+  
+  // Metadata
+  title           String?   // Título da página destino
+  description     String?
+  ogImage         String?   // Open Graph image
+  favicon         String?
+  
+  // Configuration
+  isActive        Boolean   @default(true)
+  hasAds          Boolean   @default(true) // Se mostra ads
+  adProbability   Float     @default(0.75) // 75% para anônimos, 40% para logados
+  
+  // Expiration
+  expiresAt       DateTime? // Null = permanente (200 coins)
+  renewCount      Int       @default(0) // Contador de renovações grátis
+  
+  // QR Code
+  hasQrCode       Boolean   @default(false)
+  qrCodeUrl       String?   // URL do QR Code gerado
+  qrCodeCustom    Boolean   @default(false) // Se é customizado (pago)
+  
+  // Analytics flags
+  hasAdvanced     Boolean   @default(false) // Analytics avançados (100 coins)
+  
+  // Timestamps
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  lastAccessedAt  DateTime?
+  
+  // Relations
+  clicks          Click[]
+  abTests         AbTest[]
+  filters         UrlFilter[]
+  
+  @@index([slug])
+  @@index([userId])
+  @@index([isActive])
+  @@index([expiresAt])
+}
+
+model Destination {
+  id          String   @id @default(cuid())
+  urlId       String
+  url         Url      @relation(fields: [urlId], references: [id], onDelete: Cascade)
+  
+  targetUrl   String   // URL de destino real
+  weight      Float    @default(1.0) // Para A/B testing (ex: 0.4 = 40%)
+  
+  isActive    Boolean  @default(true)
+  label       String?  // "Versão A", "Versão B"
+  
+  // Schedule
+  activeFrom  DateTime?
+  activeTo    DateTime?
+  
+  createdAt   DateTime @default(now())
+  
+  // Relations
+  clicks      Click[]
+  
+  @@index([urlId])
+}
+
+// ============================================
+// A/B TESTING
+// ============================================
+
+model AbTest {
+  id          String   @id @default(cuid())
+  urlId       String
+  url         Url      @relation(fields: [urlId], references: [id], onDelete: Cascade)
+  
+  name        String   // Nome do teste
+  isActive    Boolean  @default(true)
+  
+  // Auto-winner (após X cliques, direciona 100% pro melhor)
+  autoWinner  Boolean  @default(false)
+  targetClicks Int?    // Meta de cliques para decidir vencedor
+  winnerId    String?  // ID do Destination vencedor
+  
+  createdAt   DateTime @default(now())
+  endedAt     DateTime?
+  
+  @@index([urlId])
+}
+
+// ============================================
+// ANALYTICS & CLICKS
+// ============================================
+
+model Click {
+  id              String   @id @default(cuid())
+  urlId           String
+  url             Url      @relation(fields: [urlId], references: [id], onDelete: Cascade)
+  
+  destinationId   String   // Qual destino (importante para A/B)
+  destination     Destination @relation(fields: [destinationId], references: [id], onDelete: Cascade)
+  
+  // Session tracking (para cliques únicos vs recorrentes)
+  sessionId       String   // Hash do IP + UserAgent
+  isUnique        Boolean  @default(true) // Primeiro clique dessa sessão
+  
+  // Ad tracking
+  adShown         Boolean  @default(false)
+  adClicked       Boolean  @default(false)
+  
+  // Device & Browser
+  device          String?  // mobile, desktop, tablet
+  os              String?  // Android 14, iOS 17, Windows 11
+  browser         String?  // Chrome, Safari, Firefox
+  userAgent       String?
+  
+  // Geolocation
+  country         String?  // BR
+  region          String?  // São Paulo
+  city            String?  // São Paulo
+  ipHash          String?  // Hash do IP (LGPD)
+  
+  // Referrer & UTM
+  referer         String?
+  utmSource       String?
+  utmMedium       String?
+  utmCampaign     String?
+  utmTerm         String?
+  utmContent      String?
+  
+  // Timestamp
+  clickedAt       DateTime @default(now())
+  
+  @@index([urlId])
+  @@index([sessionId])
+  @@index([clickedAt])
+  @@index([country])
+  @@index([device])
+}
+
+// ============================================
+// URL FILTERS & RULES
+// ============================================
+
+model UrlFilter {
+  id        String   @id @default(cuid())
+  urlId     String
+  url       Url      @relation(fields: [urlId], references: [id], onDelete: Cascade)
+  
+  type      String   // geo, device, schedule, referrer
+  
+  // Geographic filters
+  countries Json?    // ["BR", "US"] - null = todos
+  action    String?  // allow, block, redirect
+  
+  // Device filters
+  devices   Json?    // ["mobile", "desktop"]
+  
+  // Schedule filters
+  activeFrom DateTime?
+  activeTo   DateTime?
+  timezone   String?
+  
+  // Referrer filters
+  referrers  Json?   // ["instagram.com", "facebook.com"]
+  
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  
+  @@index([urlId])
+}
+
+// ============================================
+// COINS SYSTEM
+// ============================================
+
+model CoinTransaction {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  amount      Int      // Positivo = ganhou, negativo = gastou
+  type        String   // earned, spent, purchased, referral, milestone
+  description String   // "Login diário", "Remover ads", "Pacote 500 coins"
+  
+  // Purchase info (se foi compra)
+  purchaseId  String?  // ID da transação do payment gateway
+  priceInBrl  Float?   // Valor em R$ se foi compra
+  
+  // Related entities
+  relatedUrl  String?  // Se gastou em uma URL específica
+  
+  createdAt   DateTime @default(now())
+  
+  @@index([userId])
+  @@index([createdAt])
+  @@index([type])
+}
+
+model CoinPackage {
+  id          String   @id @default(cuid())
+  name        String   // "Pacote Iniciante"
+  coins       Int      // 500
+  priceInBrl  Float    // 4.90
+  
+  isActive    Boolean  @default(true)
+  isPopular   Boolean  @default(false)
+  isBestValue Boolean  @default(false)
+  
+  createdAt   DateTime @default(now())
+}
+
+// ============================================
+// GAMIFICATION
+// ============================================
+
+model Milestone {
+  id          String   @id @default(cuid())
+  urlId       String
+  type        String   // clicks, unique_visitors
+  threshold   Int      // 100, 1000, 10000
+  rewardCoins Int      // 10, 50, 200
+  badgeName   String   // "Bronze", "Prata", "Ouro"
+  
+  achieved    Boolean  @default(false)
+  achievedAt  DateTime?
+  
+  createdAt   DateTime @default(now())
+  
+  @@index([urlId])
+}
+
+// ============================================
+// BLACKLIST & SECURITY
+// ============================================
+
+model BlockedDomain {
+  id        String   @id @default(cuid())
+  domain    String   @unique // malicious.com
+  reason    String   // phishing, malware, spam
+  addedBy   String?  // userId ou "system"
+  createdAt DateTime @default(now())
+  
+  @@index([domain])
+}
+
+model ReportedUrl {
+  id          String   @id @default(cuid())
+  slug        String
+  reportedBy  String?  // IP ou userId
+  reason      String   // spam, malicious, inappropriate
+  description String?
+  status      String   @default("pending") // pending, reviewed, blocked
+  
+  createdAt   DateTime @default(now())
+  reviewedAt  DateTime?
+  
+  @@index([slug])
+  @@index([status])
+}
