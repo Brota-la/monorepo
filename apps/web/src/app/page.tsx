@@ -1,3 +1,5 @@
+import UrlCreator from "@/components/url-creator"
+
 export default function HomePage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-green-50 to-emerald-100">
@@ -25,38 +27,7 @@ export default function HomePage() {
 
         {/* Main Card */}
         <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-2xl p-8 mb-12">
-          <div className="space-y-6">
-            {/* URL Input Form */}
-            <div>
-              <label htmlFor="url" className="block text-sm font-medium text-gray-700 mb-2">
-                Cole sua URL aqui
-              </label>
-              <div className="flex gap-2">
-                <input
-                  type="url"
-                  id="url"
-                  placeholder="https://exemplo.com/sua-url-muito-longa"
-                  className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-                />
-                <button className="px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors">
-                  Encurtar
-                </button>
-              </div>
-            </div>
-
-            {/* Example Result */}
-            <div className="bg-green-50 rounded-lg p-4 border-2 border-dashed border-green-200">
-              <p className="text-sm text-gray-600 mb-2">Exemplo de resultado:</p>
-              <div className="flex items-center justify-between">
-                <code className="text-lg font-mono text-green-700">
-                  brota.la/na-festa-da-carol
-                </code>
-                <button className="text-sm text-green-600 hover:text-green-700 font-medium">
-                  Copiar
-                </button>
-              </div>
-            </div>
-          </div>
+          <UrlCreator />
         </div>
 
         {/* Features */}
@@ -94,12 +65,12 @@ export default function HomePage() {
 
         {/* Status */}
         <div className="text-center">
-          <div className="inline-block bg-yellow-100 border-2 border-yellow-400 rounded-lg px-6 py-4">
-            <p className="text-yellow-800 font-semibold">
-              🚧 Em Desenvolvimento - MVP Coming Soon! 🚧
+          <div className="inline-block bg-blue-100 border-2 border-blue-400 rounded-lg px-6 py-4">
+            <p className="text-blue-800 font-semibold">
+              ✨ Sprint 1 Completo - Teste agora! ✨
             </p>
-            <p className="text-yellow-700 text-sm mt-2">
-              Estamos construindo algo incrível. Acompanhe no GitHub!
+            <p className="text-blue-700 text-sm mt-2">
+              Crie URLs, veja no dashboard e teste os redirecionamentos!
             </p>
           </div>
         </div>
@@ -110,11 +81,11 @@ export default function HomePage() {
             Feito com 💚 para o público jovem brasileiro
           </p>
           <div className="flex justify-center gap-4 text-sm">
-            <a href="#" className="hover:text-green-600">GitHub</a>
+            <a href="https://github.com/Brota-la/monorepo" className="hover:text-green-600">GitHub</a>
             <span>•</span>
-            <a href="#" className="hover:text-green-600">Documentação</a>
+            <a href="/dashboard" className="hover:text-green-600">Dashboard</a>
             <span>•</span>
-            <a href="#" className="hover:text-green-600">Roadmap</a>
+            <a href="/login" className="hover:text-green-600">Login</a>
           </div>
         </footer>
       </div>

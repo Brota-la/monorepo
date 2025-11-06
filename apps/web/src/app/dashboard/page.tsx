@@ -145,7 +145,7 @@ export default async function DashboardPage() {
                         </td>
                         <td className="py-3 px-4 max-w-md truncate">
                           <span className="text-gray-600 text-sm">
-                            {url.destinations[0]?.targetUrl || "N/A"}
+                            {url.destinations[0]?.url || "N/A"}
                           </span>
                         </td>
                         <td className="py-3 px-4">
