@@ -1,19 +1,40 @@
 import { load } from 'cheerio';
-import { customAlphabet } from 'nanoid';
+import { prisma } from './prisma';
 
-const nanoid = customAlphabet('abcdefghijklmnopqrstuvwxyz0123456789', 4);
-
-// Palavras de contexto baseadas em padrões comuns
+// Padrões que completam "Brota lá..." de forma natural
+// Todos devem fazer sentido quando lidos como "Brota lá [padrão]"
 const contextPatterns = {
-  youtube: ['no-som', 'pra-ouvir', 'pra-ver', 'no-video', 'na-musica'],
-  instagram: ['no-insta', 'no-feed', 'nas-fotos', 'no-perfil'],
-  facebook: ['no-face', 'no-post'],
-  twitter: ['no-twitter', 'no-tweet'],
-  eventos: ['na-festa', 'no-role', 'no-encontro', 'no-evento'],
-  promocoes: ['na-promo', 'no-desconto', 'na-oferta', 'na-promocao'],
-  urgencia: ['agora', 'rapidao', 'corre', 'so-hoje'],
-  humor: ['pra-rir', 'na-zueira', 'no-meme', 'muito-bom'],
-  geral: ['de-boa', 'comigo', 'de-novo', 'ja', 'tambem', 'demais'],
+  youtube: [
+    'pra-ver', 'pra-assistir', 'nesse-video', 'nesse-canal',
+    'pra-ouvir', 'nessa-musica', 'conferir-isso'
+  ],
+  instagram: [
+    'no-insta', 'nesse-post', 'nessas-fotos', 'nesse-perfil',
+    'nos-stories', 'no-reels', 'ver-isso'
+  ],
+  facebook: ['no-face', 'nesse-post', 'nesse-grupo', 'nessa-pagina'],
+  twitter: ['no-twitter', 'nesse-tweet', 'no-x', 'ver-esse-post'],
+  eventos: [
+    'na-festa', 'no-role', 'nesse-encontro', 'nesse-evento',
+    'comigo', 'junto', 'se-inscrever', 'participar'
+  ],
+  promocoes: [
+    'na-promo', 'nesse-desconto', 'nessa-oferta',
+    'pegar-essa', 'aproveitar', 'garantir', 'comprar'
+  ],
+  urgencia: [
+    'agora', 'rapidao', 'corre', 'so-hoje',
+    'antes-que-acabe', 'nao-perde'
+  ],
+  humor: [
+    'pra-rir', 'na-zueira', 'nesse-meme',
+    'dar-risada', 'ver-isso'
+  ],
+  geral: [
+    'conferir', 'ver', 'conhecer', 'descobrir',
+    'saber-mais', 'entender', 'aprender',
+    'participar', 'curtir', 'aproveitar', 'explorar'
+  ],
 };
 
 // Remove acentos e caracteres especiais
@@ -31,19 +52,37 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, ''); // Remove hífens do início e fim
 }
 
-// Extrai palavras-chave relevantes do texto
+// Extrai palavras-chave relevantes do texto preservando conectores
 function extractKeywords(text: string, maxWords: number = 3): string[] {
-  // Stop words em português que devemos ignorar
+  // Stop words que devemos ignorar (mas preservamos conectores importantes)
   const stopWords = new Set([
-    'o', 'a', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das',
-    'em', 'no', 'na', 'nos', 'nas', 'para', 'com', 'por', 'que', 'e',
-    'ou', 'se', 'mais', 'muito', 'como', 'este', 'esse', 'aquele',
+    // 'o', 'a', 'os', 'as', 'um', 'uma',
+    // 'em', 'para', 'com', 'por', 'que', 'e',
+    // 'ou', 'se', 'mais', 'muito', 'como', 'este', 'esse', 'aquele',
+    // 'ser', 'estar', 'ter', 'fazer', 'ir', 'ver', 'dar',
   ]);
+  
+  // Conectores importantes que devemos preservar
+  const connectors = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'para', 'em']);
 
   const words = text
     .toLowerCase()
     .split(/\s+/)
-    .filter(word => word.length > 3 && !stopWords.has(word))
+    .map((word, index, array) => {
+      // Se é um conector e tem palavra depois, mantém junto
+      if (connectors.has(word) && index < array.length - 1) {
+        const nextWord = array[index + 1];
+        if (!stopWords.has(nextWord) && nextWord.length > 2) {
+          return `${word}-${nextWord}`;
+        }
+      }
+      return word;
+    })
+    .filter(word => {
+      // Remove stop words, mas mantém conectores compostos (ex: "da-carol")
+      if (word.includes('-')) return true;
+      return word.length > 3 && !stopWords.has(word) && !connectors.has(word);
+    })
     .slice(0, maxWords);
 
   return words;
@@ -110,6 +149,16 @@ async function fetchPageMetadata(url: string): Promise<{ title?: string; descrip
   }
 }
 
+// Verifica se slug já existe e está ativo
+async function isSlugAvailable(slug: string): Promise<boolean> {
+  const existing = await prisma.url.findUnique({
+    where: { slug },
+    select: { id: true, isActive: true },
+  });
+  
+  return !existing || !existing.isActive;
+}
+
 // Gera slug inteligente que completa "brota lá..."
 export async function generateSmartSlug(destinationUrl: string): Promise<string> {
   try {
@@ -122,39 +171,79 @@ export async function generateSmartSlug(destinationUrl: string): Promise<string>
     // 3. Extrai palavras-chave do título ou descrição
     let keywords: string[] = [];
     if (title) {
-      keywords = extractKeywords(title, 3);
+      keywords = extractKeywords(title, 2);
     } else if (description) {
-      keywords = extractKeywords(description, 3);
+      keywords = extractKeywords(description, 2);
     }
     
-    // 4. Monta o slug base
+    // 4. Monta o slug base que completa "Brota lá..."
     let slugBase = '';
     
-    if (keywords.length > 0) {
-      // Usa as palavras-chave encontradas
-      slugBase = keywords.join('-');
-    } else if (contentType && contextPatterns[contentType]) {
-      // Usa um padrão aleatório baseado no tipo
+    // Escolhe um contexto apropriado
+    let context = '';
+    if (contentType && contextPatterns[contentType]) {
       const patterns = contextPatterns[contentType];
-      slugBase = patterns[Math.floor(Math.random() * patterns.length)];
+      context = patterns[Math.floor(Math.random() * patterns.length)];
     } else {
-      // Fallback: usa padrão genérico
       const patterns = contextPatterns.geral;
-      slugBase = patterns[Math.floor(Math.random() * patterns.length)];
+      context = patterns[Math.floor(Math.random() * patterns.length)];
     }
     
-    // 5. Limita tamanho (máximo 40 caracteres antes do hash)
-    slugBase = slugBase.substring(0, 40);
+    // Combina contexto com keywords (se houver)
+    if (keywords.length > 0) {
+      // Se já temos conectores nas keywords, usa direto
+      const keywordSlug = keywords.join('-');
+      
+      // Verifica se o contexto já é uma frase completa ou precisa de keywords
+      // Contextos como "conferir", "ver", "conhecer" precisam de objeto
+      const needsObject = ['conferir', 'ver', 'conhecer', 'descobrir', 'curtir', 'aproveitar', 'explorar', 'saber-mais', 'entender', 'aprender'];
+      
+      if (needsObject.includes(context)) {
+        slugBase = `${context}-${keywordSlug}`;
+      } else {
+        // Contextos como "na-festa", "no-insta" já são frases, keywords são complemento
+        slugBase = `${context}-${keywordSlug}`;
+      }
+    } else {
+      slugBase = context;
+    }
     
-    // 6. Adiciona hash único de 4 caracteres
-    const uniqueHash = nanoid();
-    const finalSlug = `${slugify(slugBase)}-${uniqueHash}`;
+    // 5. Limita tamanho (máximo 50 caracteres)
+    slugBase = slugBase.substring(0, 50);
     
-    return finalSlug;
+    // 6. Converte para slug válido
+    let finalSlug = slugify(slugBase);
+    
+    // 7. Verifica unicidade e modifica se necessário
+    let attempt = 0;
+    let candidateSlug = finalSlug;
+    
+    while (!(await isSlugAvailable(candidateSlug)) && attempt < 10) {
+      attempt++;
+      
+      // Estratégias para tornar único:
+      if (attempt === 1) {
+        // Tenta adicionar número
+        candidateSlug = `${finalSlug}-${attempt}`;
+      } else if (attempt === 2) {
+        // Tenta adicionar "tambem"
+        candidateSlug = `${finalSlug}-tambem`;
+      } else if (attempt === 3) {
+        // Tenta adicionar "de-novo"
+        candidateSlug = `${finalSlug}-de-novo`;
+      } else {
+        // Adiciona número crescente
+        candidateSlug = `${finalSlug}-${attempt}`;
+      }
+    }
+    
+    return candidateSlug;
   } catch (error) {
     console.error('Error generating smart slug:', error);
-    // Fallback: gera slug totalmente aleatório
-    return `brota-${nanoid(8)}`;
+    // Fallback: usa padrão genérico
+    const patterns = contextPatterns.geral;
+    const context = patterns[Math.floor(Math.random() * patterns.length)];
+    return slugify(context);
   }
 }
 
@@ -193,13 +282,22 @@ export function validateCustomSlug(slug: string): { valid: boolean; error?: stri
 }
 
 // Gera sugestões alternativas se o slug já existe
-export function generateAlternatives(baseSlug: string, count: number = 3): string[] {
+export async function generateAlternatives(baseSlug: string, count: number = 3): Promise<string[]> {
   const alternatives: string[] = [];
   
-  for (let i = 0; i < count; i++) {
-    const hash = nanoid();
-    alternatives.push(`${baseSlug}-${hash}`);
+  for (let i = 1; i <= count; i++) {
+    const candidate = `${baseSlug}-${i}`;
+    if (await isSlugAvailable(candidate)) {
+      alternatives.push(candidate);
+    }
   }
   
-  return alternatives;
+  // Se não conseguiu gerar alternativas suficientes, adiciona variações
+  if (alternatives.length < count) {
+    alternatives.push(`${baseSlug}-tambem`);
+    alternatives.push(`${baseSlug}-de-novo`);
+    alternatives.push(`${baseSlug}-ja`);
+  }
+  
+  return alternatives.slice(0, count);
 }
