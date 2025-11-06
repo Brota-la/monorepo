@@ -141,6 +141,11 @@ export default async function RedirectPage({ params }: PageProps) {
     // Redirect to destination
     redirect(destination.targetUrl)
   } catch (error) {
+    // NEXT_REDIRECT is thrown by Next.js redirect() - don't catch it
+    if (error instanceof Error && error.message === 'NEXT_REDIRECT') {
+      throw error
+    }
+    
     console.error("Error in redirect page:", error)
     
     return (
