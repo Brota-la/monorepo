@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
       id: url.id,
       slug: url.slug,
       shortUrl: `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/${url.slug}`,
-      destinationUrl: url.destinations[0]?.url || "",
+      destinationUrl: url.destinations[0]?.targetUrl || "",
       clicks: url._count.clicks,
       createdAt: url.createdAt,
       expiresAt: url.expiresAt,

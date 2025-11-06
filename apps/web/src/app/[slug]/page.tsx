@@ -135,7 +135,7 @@ export default async function RedirectPage({ params }: PageProps) {
     })
 
     // Redirect to destination
-    redirect(destination.url)
+    redirect(destination.targetUrl)
   } catch (error) {
     console.error("Error in redirect page:", error)
     

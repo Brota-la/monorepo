@@ -127,7 +127,7 @@ export async function POST(request: NextRequest) {
         expiresAt,
         destinations: {
           create: {
-            url: destinationUrl,
+            targetUrl: destinationUrl,
             weight: 100, // 100% traffic to this destination
             isActive: true,
           },

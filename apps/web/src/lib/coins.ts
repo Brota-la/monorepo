@@ -190,7 +190,7 @@ export async function awardCoins(
       amount,
       type,
       description,
-      urlId: relatedUrlId,
+      relatedUrl: relatedUrlId || undefined,
     },
   })
 }
@@ -235,7 +235,7 @@ export async function spendCoins(
       amount: -amount, // Negative for spending
       type,
       description,
-      urlId: relatedUrlId,
+      relatedUrl: relatedUrlId || undefined,
     },
   })
   
