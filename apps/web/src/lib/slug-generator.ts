@@ -56,14 +56,14 @@ function slugify(text: string): string {
 function extractKeywords(text: string, maxWords: number = 3): string[] {
   // Stop words que devemos ignorar (mas preservamos conectores importantes)
   const stopWords = new Set([
-    'o', 'a', 'os', 'as', 'um', 'uma',
-    'em', 'para', 'com', 'por', 'que', 'e',
-    'ou', 'se', 'mais', 'muito', 'como', 'este', 'esse', 'aquele',
-    'ser', 'estar', 'ter', 'fazer', 'ir', 'ver', 'dar',
+    // 'o', 'a', 'os', 'as', 'um', 'uma',
+    // 'em', 'para', 'com', 'por', 'que', 'e',
+    // 'ou', 'se', 'mais', 'muito', 'como', 'este', 'esse', 'aquele',
+    // 'ser', 'estar', 'ter', 'fazer', 'ir', 'ver', 'dar',
   ]);
   
   // Conectores importantes que devemos preservar
-  const connectors = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas']);
+  const connectors = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'para', 'em']);
 
   const words = text
     .toLowerCase()
