@@ -45,10 +45,10 @@ export default async function DashboardPage() {
         {/* Header */}
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">
-            Welcome, {user.name || "User"}!
+            Opa, de boa? Bem vindo(a), {user.name || "User"}!
           </h1>
           <p className="text-gray-600 mt-2">
-            Here's your dashboard overview
+            Acompanhe aqui seu engajamento e controle seus links
           </p>
         </div>
 
@@ -58,7 +58,7 @@ export default async function DashboardPage() {
           <div className="bg-white rounded-lg shadow p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">BrotaCoins</p>
+                <p className="text-sm font-medium text-gray-600">Saldo de BrotaCoins</p>
                 <p className="text-3xl font-bold text-purple-600 mt-2">
                   {user.coins}
                 </p>
@@ -71,7 +71,7 @@ export default async function DashboardPage() {
           <div className="bg-white rounded-lg shadow p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Active URLs</p>
+                <p className="text-sm font-medium text-gray-600">Links ativos</p>
                 <p className="text-3xl font-bold text-blue-600 mt-2">
                   {user.urls.length}
                 </p>
@@ -84,7 +84,7 @@ export default async function DashboardPage() {
           <div className="bg-white rounded-lg shadow p-6">
             <div className="flex items-center justify-between">
               <div>
-                <p className="text-sm font-medium text-gray-600">Total Clicks</p>
+                <p className="text-sm font-medium text-gray-600">Total de cliques</p>
                 <p className="text-3xl font-bold text-green-600 mt-2">
                   {totalClicks}
                 </p>
@@ -98,20 +98,20 @@ export default async function DashboardPage() {
         <div className="bg-white rounded-lg shadow">
           <div className="px-6 py-4 border-b border-gray-200">
             <h2 className="text-xl font-semibold text-gray-900">
-              Recent URLs
+              Meus links
             </h2>
           </div>
           <div className="p-6">
             {user.urls.length === 0 ? (
               <div className="text-center py-12">
                 <p className="text-gray-500 mb-4">
-                  You haven't created any URLs yet
+                  Você ainda não criou nenhum link
                 </p>
                 <a
                   href="/"
                   className="inline-block bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 transition"
                 >
-                  Create Your First URL
+                  Crie seu primeiro link agora
                 </a>
               </div>
             ) : (
@@ -120,16 +120,16 @@ export default async function DashboardPage() {
                   <thead>
                     <tr className="border-b border-gray-200">
                       <th className="text-left py-3 px-4 font-medium text-gray-600">
-                        Slug
+                        Brota lá....
                       </th>
                       <th className="text-left py-3 px-4 font-medium text-gray-600">
-                        Destination
+                        Destino
                       </th>
                       <th className="text-left py-3 px-4 font-medium text-gray-600">
-                        Clicks
+                        Cliques
                       </th>
                       <th className="text-left py-3 px-4 font-medium text-gray-600">
-                        Created
+                        Criado em
                       </th>
                     </tr>
                   </thead>
@@ -172,14 +172,14 @@ export default async function DashboardPage() {
         {/* User Info & Logout */}
         <div className="mt-8 flex justify-between items-center">
           <div className="text-sm text-gray-600">
-            Logged in as: <span className="font-medium">{user.email}</span>
+            Você entrou como: <span className="font-medium">{user.email}</span>
           </div>
           <form action="/api/auth/signout" method="POST">
             <button
               type="submit"
               className="text-red-600 hover:text-red-700 font-medium"
             >
-              Sign Out
+              Pular fora, valeu!
             </button>
           </form>
         </div>
