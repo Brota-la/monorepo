@@ -8,7 +8,7 @@ export default function SessionProvider({
   children: React.ReactNode
 }) {
   return (
-    <NextAuthSessionProvider refetchInterval={5} refetchOnWindowFocus={true}>
+    <NextAuthSessionProvider refetchInterval={0} refetchOnWindowFocus={true}>
       {children}
     </NextAuthSessionProvider>
   )
