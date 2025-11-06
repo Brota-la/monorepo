@@ -1,7 +1,7 @@
-import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
 import { trackClick } from "@/lib/analytics"
 import { headers } from "next/headers"
+import RedirectPage from "@/components/redirect-page"
 
 // Force dynamic rendering for this route
 export const dynamic = 'force-dynamic'
@@ -138,8 +138,8 @@ export default async function RedirectPage({ params }: PageProps) {
       console.error("Error tracking click:", error)
     })
 
-    // Redirect to destination
-    redirect(destination.targetUrl)
+    // Show intermediate page with countdown before redirect
+    return <RedirectPage destinationUrl={destination.targetUrl} slug={slug} />
   } catch (error) {
     // NEXT_REDIRECT is thrown by Next.js redirect() - don't catch it
     if (error instanceof Error && error.message === 'NEXT_REDIRECT') {

@@ -1,6 +1,8 @@
 import { auth } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { prisma } from "@/lib/prisma"
+import SignOutButton from "@/components/sign-out-button"
+import CopyUrlButton from "@/components/copy-url-button"
 
 // Force dynamic rendering for this route
 export const dynamic = 'force-dynamic'
@@ -131,6 +133,9 @@ export default async function DashboardPage() {
                       <th className="text-left py-3 px-4 font-medium text-gray-600">
                         Created
                       </th>
+                      <th className="text-left py-3 px-4 font-medium text-gray-600">
+                        Actions
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -160,6 +165,9 @@ export default async function DashboardPage() {
                         <td className="py-3 px-4 text-sm text-gray-500">
                           {new Date(url.createdAt).toLocaleDateString()}
                         </td>
+                        <td className="py-3 px-4">
+                          <CopyUrlButton slug={url.slug} />
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -174,14 +182,7 @@ export default async function DashboardPage() {
           <div className="text-sm text-gray-600">
             Logged in as: <span className="font-medium">{user.email}</span>
           </div>
-          <form action="/api/auth/signout" method="POST">
-            <button
-              type="submit"
-              className="text-red-600 hover:text-red-700 font-medium"
-            >
-              Sign Out
-            </button>
-          </form>
+          <SignOutButton />
         </div>
       </div>
     </div>

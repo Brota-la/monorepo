@@ -4,16 +4,41 @@ import { customAlphabet } from 'nanoid';
 const nanoid = customAlphabet('abcdefghijklmnopqrstuvwxyz0123456789', 4);
 
 // Palavras de contexto baseadas em padrões comuns
+// Todas completam a frase "Brota lá..." de forma natural e descontraída
 const contextPatterns = {
-  youtube: ['no-som', 'pra-ouvir', 'pra-ver', 'no-video', 'na-musica'],
-  instagram: ['no-insta', 'no-feed', 'nas-fotos', 'no-perfil'],
-  facebook: ['no-face', 'no-post'],
-  twitter: ['no-twitter', 'no-tweet'],
-  eventos: ['na-festa', 'no-role', 'no-encontro', 'no-evento'],
-  promocoes: ['na-promo', 'no-desconto', 'na-oferta', 'na-promocao'],
-  urgencia: ['agora', 'rapidao', 'corre', 'so-hoje'],
-  humor: ['pra-rir', 'na-zueira', 'no-meme', 'muito-bom'],
-  geral: ['de-boa', 'comigo', 'de-novo', 'ja', 'tambem', 'demais'],
+  youtube: [
+    'no-som', 'pra-ouvir', 'pra-ver', 'no-video', 'na-musica',
+    'no-canal', 'assistir', 'conferir', 'dar-play'
+  ],
+  instagram: [
+    'no-insta', 'no-feed', 'nas-fotos', 'no-perfil', 'nos-stories',
+    'no-reels', 'dar-uma-olhada', 'ver-isso'
+  ],
+  facebook: ['no-face', 'no-post', 'no-grupo', 'na-pagina'],
+  twitter: ['no-twitter', 'no-tweet', 'no-x', 'ver-o-post'],
+  eventos: [
+    'na-festa', 'no-role', 'no-encontro', 'no-evento',
+    'nessa', 'comigo', 'junto', 'se-inscrever'
+  ],
+  promocoes: [
+    'na-promo', 'no-desconto', 'na-oferta', 'na-promocao',
+    'pegar-essa', 'aproveitar', 'garantir', 'comprar'
+  ],
+  urgencia: [
+    'agora', 'rapidao', 'corre', 'so-hoje', 'ja',
+    'antes-que-acabe', 'nao-perde', 'ultimas-vagas'
+  ],
+  humor: [
+    'pra-rir', 'na-zueira', 'no-meme', 'muito-bom',
+    'da-risada', 'ver-isso', 'sensacional', 'top-demais'
+  ],
+  geral: [
+    'de-boa', 'comigo', 'de-novo', 'ja', 'tambem', 'demais',
+    'conferir', 'dar-uma-olhada', 'ver', 'conhecer',
+    'descobrir', 'saber-mais', 'entender', 'aprender',
+    'participar', 'se-juntar', 'fazer-parte', 'curtir',
+    'aproveitar', 'explorar', 'navegar', 'acessar'
+  ],
 };
 
 // Remove acentos e caracteres especiais
@@ -127,12 +152,24 @@ export async function generateSmartSlug(destinationUrl: string): Promise<string>
       keywords = extractKeywords(description, 3);
     }
     
-    // 4. Monta o slug base
+    // 4. Monta o slug base que completa "brota lá..."
     let slugBase = '';
     
     if (keywords.length > 0) {
-      // Usa as palavras-chave encontradas
-      slugBase = keywords.join('-');
+      // Usa as palavras-chave encontradas + contexto
+      const keywordSlug = keywords.join('-');
+      
+      // Se temos tipo de conteúdo, adiciona um contexto antes das keywords
+      if (contentType && contextPatterns[contentType]) {
+        const patterns = contextPatterns[contentType];
+        const context = patterns[Math.floor(Math.random() * patterns.length)];
+        slugBase = `${context}-${keywordSlug}`;
+      } else {
+        // Adiciona um contexto geral
+        const patterns = contextPatterns.geral;
+        const context = patterns[Math.floor(Math.random() * patterns.length)];
+        slugBase = `${context}-${keywordSlug}`;
+      }
     } else if (contentType && contextPatterns[contentType]) {
       // Usa um padrão aleatório baseado no tipo
       const patterns = contextPatterns[contentType];
