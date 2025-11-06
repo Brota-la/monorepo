@@ -1402,94 +1402,20 @@ npm install recharts  # já instalado
 
 ---
 
-## 📣 Sprint 13: Marketing & Growth
+## 📣 Sprint 13: Marketing & Growth (SIMPLIFICADO)
 
-**Objetivo:** Estratégia completa de divulgação e crescimento.
+**Objetivo:** Divulgar o site e atrair usuários de forma prática.
 
-**Estimativa:** 15-20 horas (execução contínua)  
+**Estimativa:** 8-12 horas (implementação) + execução contínua  
 **Prioridade:** 🔴 Alta (pós-lançamento)
-
-### 22. Estratégia de Lançamento 🚀
-
-**Objetivo:** Gerar buzz e primeiros usuários.
-
-**Implementação:**
-
-#### 22.1. Pré-Lançamento (2 semanas antes)
-- [ ] **Landing Page de Waitlist**
-  - Criar página "Em breve"
-  - Formulário de email
-  - Benefícios: "Seja um dos primeiros!"
-  - Recompensa: 50 BrotaCoins grátis
-  - Compartilhamento social (ganhe +20 coins por indicação)
-
-- [ ] **Teaser nas Redes Sociais**
-  - Instagram: posts e stories
-  - Twitter/X: thread explicando o problema
-  - TikTok: vídeo curto e divertido
-  - LinkedIn: post para profissionais
-  - Reddit: r/brasil, r/InternetBrasil
-
-- [ ] **Criar Conteúdo**
-  - Blog post: "Por que URLs importam"
-  - Vídeo demo no YouTube
-  - Infográfico: Brota.la vs concorrentes
-
-#### 22.2. Dia do Lançamento (D-Day)
-- [ ] **Product Hunt**
-  - Submeter no Product Hunt
-  - Preparar imagens e GIFs
-  - Responder todos os comentários
-  - Meta: Top 5 do dia
-
-- [ ] **Redes Sociais (Blast)**
-  - Post simultâneo em todas as redes
-  - Hashtags: #BrotaLa #URLShortener #BrasilTech
-  - Marcar influencers e tech communities
-
-- [ ] **Comunidades Tech**
-  - BrazilJS Slack
-  - Grupos de dev no Telegram
-  - Discord de programação
-  - Fóruns brasileiros
-
-- [ ] **Press Release**
-  - Enviar para blogs de tech:
-    - TecMundo
-    - Canaltech
-    - Olhar Digital
-    - Meio Bit
-  - Pitch: "Startup brasileira reinventa encurtadores de URL"
-
-#### 22.3. Pós-Lançamento (primeiras 2 semanas)
-- [ ] **Coletar Feedback**
-  - Formulário de feedback no site
-  - Perguntar: "O que você achou?"
-  - Responder todos os feedbacks
-  - Iterar rapidamente
-
-- [ ] **Primeiros Usuários (Early Adopters)**
-  - Email de boas-vindas
-  - Tutorial interativo
-  - Oferta especial: 100 coins grátis
-  - Pedir para compartilhar
-
-- [ ] **Monitorar Métricas**
-  - Visitas/dia
-  - Signups/dia
-  - URLs criadas/dia
-  - Taxa de conversão
-  - Churn rate
 
 ---
 
-### 23. Estratégia de Crescimento Orgânico 🌱
+### 22. SEO Básico 🔍
 
-**Objetivo:** Crescer sem gastar com ads (inicialmente).
+**Objetivo:** Aparecer no Google para quem procura encurtador de URL.
 
 **Implementação:**
-
-#### 23.1. SEO (Search Engine Optimization)
 - [ ] **On-Page SEO:**
   - Title tags otimizados
   - Meta descriptions
@@ -1497,20 +1423,6 @@ npm install recharts  # já instalado
   - Alt text em imagens
   - URLs amigáveis
   - Schema markup (JSON-LD)
-
-- [ ] **Conteúdo:**
-  - Blog com artigos úteis:
-    - "Como criar URLs curtas em português"
-    - "10 dicas para links que convertem"
-    - "Guia completo de UTM parameters"
-  - Atualizar semanalmente
-  - Palavras-chave: "encurtador de url", "url curta", "brota la"
-
-- [ ] **Link Building:**
-  - Guest posts em blogs de tech
-  - Diretórios de startups
-  - Comentar em fóruns (com link na assinatura)
-  - Parcerias com influencers
 
 - [ ] **Technical SEO:**
   - Sitemap.xml
@@ -1520,247 +1432,232 @@ npm install recharts  # já instalado
   - HTTPS
   - Canonical URLs
 
-#### 23.2. Redes Sociais (Orgânico)
-- [ ] **Instagram:**
-  - Perfil: @brotala
-  - Posts 3x/semana:
-    - Dicas de marketing
-    - Cases de uso
-    - Memes relacionados a links
-  - Stories diários
-  - Reels curtos e virais
-  - Hashtags relevantes
+- [ ] **Palavras-chave alvo:**
+  - "encurtador de url"
+  - "url curta gratis"
+  - "encurtar link"
+  - "brota la"
 
-- [ ] **Twitter/X:**
-  - Tweets diários
-  - Threads educativos
-  - Responder menções
-  - Participar de conversas tech
-  - Usar trending topics
+**Arquivos a criar:**
+- `public/sitemap.xml`
+- `public/robots.txt`
+- `app/layout.tsx` (adicionar meta tags)
 
-- [ ] **TikTok:**
-  - Vídeos curtos (15-30s)
-  - Tutoriais rápidos
-  - Trends e challenges
-  - Humor e entretenimento
-  - Meta: 1 vídeo viral
+**Estimativa:** 2-3 horas
 
-- [ ] **LinkedIn:**
-  - Posts profissionais
-  - Artigos longos
-  - Networking com founders
-  - Grupos de empreendedorismo
+---
 
-- [ ] **YouTube:**
-  - Canal oficial
-  - Tutoriais detalhados
-  - Behind the scenes
-  - Entrevistas com usuários
-  - Meta: 1k inscritos em 3 meses
+### 23. Redes Sociais Simples 📱
 
-#### 23.3. Comunidades e Fóruns
-- [ ] **Reddit:**
-  - r/brasil
-  - r/InternetBrasil
-  - r/startups
-  - r/SideProject
-  - Participar genuinamente (não spam)
+**Objetivo:** Presença básica nas principais redes.
 
-- [ ] **Discord:**
-  - Criar servidor oficial do Brota.la
-  - Canais: #geral, #suporte, #feedback, #sugestões
-  - Entrar em servidores de tech
+**Implementação:**
 
-- [ ] **Telegram:**
-  - Grupo oficial
-  - Anunciar novidades
-  - Suporte rápido
+#### 23.1. Instagram
+- [ ] Criar perfil @brotala
+- [ ] Posts 2-3x/semana:
+  - Dicas rápidas
+  - Screenshots do produto
+  - Memes leves
+- [ ] Stories ocasionais
+- [ ] Reels quando tiver ideia boa
 
-- [ ] **WhatsApp:**
-  - Comunidade (novo formato)
-  - Avisos de novidades
+#### 23.2. TikTok
+- [ ] Criar conta
+- [ ] Vídeos curtos (15-30s)
+- [ ] Tutoriais rápidos
+- [ ] Humor leve
+- [ ] Postar quando tiver conteúdo bom
 
-#### 23.4. Programa de Indicação (Referral)
+#### 23.3. Twitter/X
+- [ ] Criar conta @brotala
+- [ ] Tweets ocasionais
+- [ ] Responder menções
+- [ ] Sem pressão de postar diariamente
+
+**Sem:**
+- ❌ LinkedIn (muito formal)
+- ❌ YouTube (muito trabalhoso)
+- ❌ Cronograma rígido de posts
+
+**Estimativa:** 1-2 horas (setup inicial)
+
+---
+
+### 24. Programa de Indicação 🎁
+
+**Objetivo:** Usuários trazem outros usuários.
+
+**Implementação:**
 - [ ] **Sistema de Referral:**
   - Cada usuário tem link único: `brota.la?ref=USERNAME`
   - Indicador ganha: 20 coins por signup
   - Indicado ganha: 10 coins de bônus
-  - Leaderboard de top referrers
-
-- [ ] **Incentivos:**
-  - 10 indicações → badge "Influencer"
-  - 50 indicações → 500 coins grátis
-  - 100 indicações → feature premium vitalícia
+  - Contador no dashboard: "Você indicou X pessoas"
 
 - [ ] **Compartilhamento Fácil:**
   - Botão "Convidar amigos" no dashboard
   - Mensagem pré-pronta para WhatsApp
-  - Post pré-pronto para Instagram
+  - Link para copiar e compartilhar
 
-#### 23.5. Parcerias Estratégicas
-- [ ] **Influencers:**
-  - Micro-influencers (10k-100k)
-  - Nicho: tech, marketing, empreendedorismo
-  - Oferta: coins grátis + comissão por signup
+**Sem:**
+- ❌ Leaderboard público
+- ❌ Badges e gamificação extra
+- ❌ Sistema complexo de níveis
 
-- [ ] **Agências de Marketing:**
-  - Oferecer plano especial
-  - White-label (futuro)
-  - Comissão por cliente
+**Arquivos a criar:**
+- `app/api/referral/track/route.ts`
+- `components/referral-button.tsx`
 
-- [ ] **Escolas e Universidades:**
-  - Oferecer gratuitamente para estudantes
-  - Workshops sobre marketing digital
-  - Parcerias com empresas juniores
-
-- [ ] **Eventos:**
-  - Patrocinar eventos de tech
-  - Palestras sobre URLs e analytics
-  - Booth em feiras
+**Estimativa:** 3-4 horas
 
 ---
 
-### 24. Estratégia de Crescimento Pago 💰
+### 25. Ads Pagos 💰
 
-**Objetivo:** Acelerar crescimento com ads (quando houver budget).
+**Objetivo:** Acelerar crescimento quando tiver budget.
 
 **Implementação:**
 
-#### 24.1. Google Ads
+#### 25.1. Google Ads
 - [ ] **Search Ads:**
-  - Palavras-chave:
-    - "encurtador de url"
-    - "url curta gratis"
-    - "encurtar link"
-  - Budget: R$ 10/dia (teste)
+  - Palavras-chave: "encurtador de url", "url curta gratis"
+  - Budget inicial: R$ 10-20/dia
   - CPC esperado: R$ 0.50-2.00
+  - Pausar se CAC > R$ 5
 
-- [ ] **Display Ads:**
-  - Banners em sites de tech
-  - Remarketing (quem visitou mas não converteu)
+- [ ] **Display Ads (opcional):**
+  - Remarketing básico
+  - Apenas se Search Ads funcionar
 
-#### 24.2. Meta Ads (Facebook/Instagram)
+#### 25.2. Meta Ads (Facebook/Instagram)
 - [ ] **Objetivos:**
-  - Awareness: alcance e impressões
-  - Consideration: tráfego para o site
-  - Conversion: signups
+  - Tráfego para o site
+  - Conversão (signups)
 
 - [ ] **Segmentação:**
   - Idade: 18-35
-  - Interesses: marketing digital, tech, empreendedorismo
-  - Localização: Brasil (principais cidades)
+  - Interesses: marketing digital, tech
+  - Brasil (principais cidades)
 
 - [ ] **Criativos:**
   - Vídeos curtos (15s)
-  - Carrosséis explicativos
-  - Stories ads
+  - Imagens simples do produto
 
 - [ ] **Budget:**
   - Teste: R$ 20/dia
-  - Escala: R$ 100/dia (se ROI positivo)
+  - Escalar se ROI positivo
 
-#### 24.3. TikTok Ads
-- [ ] Vídeos nativos (não parecer ad)
-- [ ] Spark Ads (boost de posts orgânicos)
+#### 25.3. TikTok Ads (se funcionar orgânico)
+- [ ] Boost de posts que performaram bem
 - [ ] Budget: R$ 15/dia
 
-#### 24.4. LinkedIn Ads
-- [ ] Segmentar profissionais de marketing
-- [ ] Sponsored content
-- [ ] Budget: R$ 30/dia (CPC mais alto)
+**Sem:**
+- ❌ LinkedIn Ads (muito caro)
+- ❌ Campanhas complexas
+- ❌ Múltiplos objetivos simultâneos
+
+**Estimativa:** 2-3 horas (setup)
 
 ---
 
-### 25. Métricas de Marketing 📊
+### 26. Métricas Simples 📊
 
-**Objetivo:** Medir eficácia das estratégias.
+**Objetivo:** Saber o que está funcionando.
 
-**KPIs Principais:**
+**KPIs Essenciais:**
 - [ ] **Aquisição:**
   - Visitas/dia
   - Signups/dia
-  - CAC (Custo de Aquisição por Cliente)
-  - Canais de aquisição (orgânico vs pago)
+  - De onde vieram (Google, Instagram, direto, etc.)
 
 - [ ] **Ativação:**
   - % que cria primeira URL
-  - Tempo até primeira URL
-  - % que volta no dia seguinte
+  - Tempo médio até criar URL
 
 - [ ] **Retenção:**
-  - DAU (Daily Active Users)
-  - MAU (Monthly Active Users)
-  - Churn rate
-  - Retention cohorts
+  - % que volta no dia seguinte
+  - % que volta na semana seguinte
 
 - [ ] **Receita:**
-  - MRR (Monthly Recurring Revenue)
-  - ARPU (Average Revenue Per User)
-  - LTV (Lifetime Value)
-  - LTV/CAC ratio (meta: >3)
-
-- [ ] **Referral:**
-  - % de usuários que indicam
-  - Viral coefficient (meta: >1)
+  - Quantos compraram coins
+  - Ticket médio
+  - Receita total
 
 **Ferramentas:**
-- [ ] Google Analytics 4
-- [ ] Hotjar (heatmaps, recordings)
-- [ ] Mixpanel (product analytics)
-- [ ] Amplitude (alternativa)
+- [ ] Google Analytics 4 (grátis)
+- [ ] Dashboard interno (Sprint 12)
+
+**Sem:**
+- ❌ Hotjar (heatmaps - desnecessário no início)
+- ❌ Mixpanel (muito complexo)
+- ❌ Análises profundas de cohort
+
+**Estimativa:** 1 hora (setup GA4)
 
 ---
 
-### 26. Cronograma de Marketing 📅
-
-**Semana 1-2 (Pré-lançamento):**
-- Criar waitlist
-- Teasers nas redes
-- Preparar materiais
-
-**Semana 3 (Lançamento):**
-- Product Hunt
-- Blast nas redes
-- Press release
+## 📅 Cronograma Realista
 
 **Mês 1:**
-- Coletar feedback
-- Iterar produto
-- Conteúdo orgânico diário
-- Primeiras parcerias
+- Setup de SEO
+- Criar perfis nas redes
+- Implementar referral
+- Postar quando tiver algo interessante
 
 **Mês 2-3:**
-- SEO intensivo
-- Programa de referral
-- Testar ads (pequeno budget)
-- Eventos e networking
+- Continuar SEO (conteúdo ocasional)
+- Testar ads com budget pequeno (R$ 20-30/dia)
+- Ajustar o que funcionar
 
 **Mês 4-6:**
-- Escalar o que funciona
-- Aumentar budget de ads
-- Parcerias maiores
-- Expansão de conteúdo
+- Escalar o que está funcionando
+- Parar o que não funciona
+- Foco em crescimento orgânico + referral
 
 **Meta 6 meses:**
-- 10.000 usuários
-- 50.000 URLs criadas
-- R$ 5.000 MRR
-- Presença consolidada nas redes
+- 1.000-5.000 usuários (realista)
+- 10.000-50.000 URLs criadas
+- R$ 500-2.000 MRR
+- Presença básica nas redes
+
+---
+
+## ✅ O que NÃO fazer
+
+- ❌ Waitlist (perda de tempo)
+- ❌ Product Hunt (muito hype, pouco resultado)
+- ❌ Press release (ninguém liga)
+- ❌ Comunidades (Discord, Telegram, WhatsApp) - muito trabalho
+- ❌ "Gerar buzz" (não funciona assim)
+- ❌ Análise estruturada de feedback (só responder quando perguntarem)
+- ❌ Eventos, palestras, workshops (muito esforço)
+- ❌ Parcerias complexas (white-label, escolas, etc.)
+- ❌ YouTube, LinkedIn, Reddit (muito trabalhoso)
+
+---
+
+## 🎯 Foco Real
+
+1. **SEO** - Aparecer no Google (passivo, funciona a longo prazo)
+2. **Referral** - Usuários trazem usuários (viral orgânico)
+3. **Ads** - Quando tiver budget, testar Google e Meta
+4. **Redes sociais** - Presença mínima, sem pressão
+
+**Estimativa total:** 8-12 horas (implementação) + manutenção leve
 
 ---
 
 **Arquivos a criar:**
-- `docs/MARKETING_PLAN.md`
-- `docs/SOCIAL_MEDIA_CALENDAR.md`
-- `docs/CONTENT_IDEAS.md`
-- `app/waitlist/page.tsx`
-- `app/blog/page.tsx`
-- `app/blog/[slug]/page.tsx`
+- `public/sitemap.xml`
+- `public/robots.txt`
+- `app/api/referral/track/route.ts`
+- `components/referral-button.tsx`
+- `lib/google-analytics.ts`
 
-**Estimativa:** 15-20 horas (planejamento) + execução contínua
-
----
-
+**Arquivos a modificar:**
+- `app/layout.tsx` (meta tags, GA4)
+- `app/dashboard/page.tsx` (botão de referral)
 ## 📝 Backlog de Melhorias Futuras
 
 ### Features Adicionais
@@ -1774,7 +1671,7 @@ npm install recharts  # já instalado
 - [ ] Device targeting (redirecionar baseado em device)
 - [ ] Retargeting pixel (integração com Facebook/Google Ads)
 - [ ] Programa de afiliados
-- [ ] White-label (revender Brota.la)
+
 
 ### Melhorias de UX
 - [ ] Tour guiado para novos usuários
