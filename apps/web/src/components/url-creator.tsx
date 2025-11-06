@@ -1,7 +1,8 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
+import { useSession } from "next-auth/react"
 
 export default function UrlCreator() {
   const [url, setUrl] = useState("")
@@ -14,6 +15,9 @@ export default function UrlCreator() {
   } | null>(null)
   const [copied, setCopied] = useState(false)
   const router = useRouter()
+  const { data: session, status } = useSession()
+
+  const isAuthenticated = status === "authenticated"
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -29,7 +33,8 @@ export default function UrlCreator() {
         },
         body: JSON.stringify({
           destinationUrl: url,
-          customSlug: customSlug || undefined,
+          // Only send customSlug if user is authenticated
+          customSlug: isAuthenticated && customSlug ? customSlug : undefined,
         }),
       })
 
@@ -83,30 +88,41 @@ export default function UrlCreator() {
           />
         </div>
 
-        {/* Custom Slug (Optional) */}
-        <div className="mb-4">
-          <label
-            htmlFor="customSlug"
-            className="block text-sm font-medium text-gray-700 mb-2"
-          >
-            Slug personalizado (opcional)
-          </label>
-          <div className="flex items-center gap-2">
-            <span className="text-gray-500">brota.la/</span>
-            <input
-              type="text"
-              id="customSlug"
-              value={customSlug}
-              onChange={(e) => setCustomSlug(e.target.value)}
-              placeholder="meu-link-legal"
-              className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
-              disabled={loading}
-            />
+        {/* Custom Slug (Only for authenticated users) */}
+        {isAuthenticated && (
+          <div className="mb-4">
+            <label
+              htmlFor="customSlug"
+              className="block text-sm font-medium text-gray-700 mb-2"
+            >
+              Slug personalizado (opcional)
+            </label>
+            <div className="flex items-center gap-2">
+              <span className="text-gray-500">brota.la/</span>
+              <input
+                type="text"
+                id="customSlug"
+                value={customSlug}
+                onChange={(e) => setCustomSlug(e.target.value)}
+                placeholder="meu-link-legal"
+                className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                disabled={loading}
+              />
+            </div>
+            <p className="text-xs text-gray-500 mt-1">
+              Deixe em branco para gerar automaticamente
+            </p>
           </div>
-          <p className="text-xs text-gray-500 mt-1">
-            Deixe em branco para gerar automaticamente
-          </p>
-        </div>
+        )}
+
+        {/* Info for anonymous users */}
+        {!isAuthenticated && status !== "loading" && (
+          <div className="mb-4 bg-blue-50 border border-blue-200 rounded-lg p-3">
+            <p className="text-sm text-blue-800">
+              💡 <strong>Faça login</strong> para usar slugs personalizados e ganhar BrotaCoins!
+            </p>
+          </div>
+        )}
 
         {/* Submit Button */}
         <button
@@ -143,12 +159,14 @@ export default function UrlCreator() {
             </button>
           </div>
           <div className="flex gap-2">
-            <button
-              onClick={() => router.push("/dashboard")}
-              className="flex-1 px-4 py-2 text-sm bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
-            >
-              Ver no Dashboard
-            </button>
+            {isAuthenticated && (
+              <button
+                onClick={() => router.push("/dashboard")}
+                className="flex-1 px-4 py-2 text-sm bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition-colors"
+              >
+                Ver no Dashboard
+              </button>
+            )}
             <button
               onClick={() => setResult(null)}
               className="flex-1 px-4 py-2 text-sm bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
