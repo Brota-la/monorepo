@@ -1,5 +1,4 @@
 import { UAParser } from 'ua-parser-js';
-import geoip from 'geoip-lite';
 import crypto from 'crypto';
 
 export interface ClickData {
@@ -58,17 +57,25 @@ export function getGeoLocation(ip: string): {
   region?: string;
   city?: string;
 } {
-  const geo = geoip.lookup(ip);
-  
-  if (!geo) {
+  try {
+    // Lazy load geoip-lite to avoid build-time issues
+    const geoip = require('geoip-lite');
+    const geo = geoip.lookup(ip);
+    
+    if (!geo) {
+      return {};
+    }
+
+    return {
+      country: geo.country,
+      region: geo.region,
+      city: geo.city,
+    };
+  } catch (error) {
+    // Gracefully handle if geoip-lite data is not available
+    console.warn('GeoIP lookup failed:', error);
     return {};
   }
-
-  return {
-    country: geo.country,
-    region: geo.region,
-    city: geo.city,
-  };
 }
 
 // Extrai parâmetros UTM da URL
