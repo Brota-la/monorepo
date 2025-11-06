@@ -52,19 +52,37 @@ function slugify(text: string): string {
     .replace(/^-+|-+$/g, ''); // Remove hífens do início e fim
 }
 
-// Extrai palavras-chave relevantes do texto
-function extractKeywords(text: string, maxWords: number = 2): string[] {
-  // Stop words em português que devemos ignorar
+// Extrai palavras-chave relevantes do texto preservando conectores
+function extractKeywords(text: string, maxWords: number = 3): string[] {
+  // Stop words que devemos ignorar (mas preservamos conectores importantes)
   const stopWords = new Set([
-    'o', 'a', 'os', 'as', 'um', 'uma', 'de', 'do', 'da', 'dos', 'das',
-    'em', 'no', 'na', 'nos', 'nas', 'para', 'com', 'por', 'que', 'e',
+    'o', 'a', 'os', 'as', 'um', 'uma',
+    'em', 'para', 'com', 'por', 'que', 'e',
     'ou', 'se', 'mais', 'muito', 'como', 'este', 'esse', 'aquele',
+    'ser', 'estar', 'ter', 'fazer', 'ir', 'ver', 'dar',
   ]);
+  
+  // Conectores importantes que devemos preservar
+  const connectors = new Set(['de', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas']);
 
   const words = text
     .toLowerCase()
     .split(/\s+/)
-    .filter(word => word.length > 3 && !stopWords.has(word))
+    .map((word, index, array) => {
+      // Se é um conector e tem palavra depois, mantém junto
+      if (connectors.has(word) && index < array.length - 1) {
+        const nextWord = array[index + 1];
+        if (!stopWords.has(nextWord) && nextWord.length > 2) {
+          return `${word}-${nextWord}`;
+        }
+      }
+      return word;
+    })
+    .filter(word => {
+      // Remove stop words, mas mantém conectores compostos (ex: "da-carol")
+      if (word.includes('-')) return true;
+      return word.length > 3 && !stopWords.has(word) && !connectors.has(word);
+    })
     .slice(0, maxWords);
 
   return words;
@@ -173,8 +191,19 @@ export async function generateSmartSlug(destinationUrl: string): Promise<string>
     
     // Combina contexto com keywords (se houver)
     if (keywords.length > 0) {
+      // Se já temos conectores nas keywords, usa direto
       const keywordSlug = keywords.join('-');
-      slugBase = `${context}-${keywordSlug}`;
+      
+      // Verifica se o contexto já é uma frase completa ou precisa de keywords
+      // Contextos como "conferir", "ver", "conhecer" precisam de objeto
+      const needsObject = ['conferir', 'ver', 'conhecer', 'descobrir', 'curtir', 'aproveitar', 'explorar', 'saber-mais', 'entender', 'aprender'];
+      
+      if (needsObject.includes(context)) {
+        slugBase = `${context}-${keywordSlug}`;
+      } else {
+        // Contextos como "na-festa", "no-insta" já são frases, keywords são complemento
+        slugBase = `${context}-${keywordSlug}`;
+      }
     } else {
       slugBase = context;
     }
