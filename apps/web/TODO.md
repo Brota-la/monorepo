@@ -957,6 +957,899 @@ npm install ollama
 
 ---
 
+## 🛡️ Sprint 9: Segurança & Anti-Bot
+
+**Objetivo:** Proteger o sistema contra abuso e ataques automatizados.
+
+**Estimativa:** 8-12 horas  
+**Prioridade:** 🔴 Alta (antes do lançamento)
+
+### 19. Proteção contra Bots 🤖
+
+**Objetivo:** Prevenir criação massiva de URLs por bots e scrapers.
+
+**Implementação:**
+
+#### 19.1. Rate Limiting
+- [ ] Instalar: `npm install @upstash/ratelimit`
+- [ ] Criar `lib/rate-limit.ts`
+- [ ] Limites por IP:
+  - Criação de URLs: 10/hora (anônimo), 50/hora (autenticado)
+  - Login: 5 tentativas/15min
+  - API calls: 100/hora (free), 1000/hora (premium)
+- [ ] Limites por usuário:
+  - Criação de URLs: 100/dia (free), ilimitado (premium)
+- [ ] Resposta HTTP 429 (Too Many Requests)
+- [ ] Header `Retry-After` com tempo de espera
+- [ ] Armazenar em Redis (Upstash)
+
+#### 19.2. CAPTCHA
+- [ ] Integrar hCaptcha ou reCAPTCHA v3
+  - Opção 1: hCaptcha (privacy-friendly)
+  - Opção 2: reCAPTCHA v3 (invisível)
+  - Opção 3: Cloudflare Turnstile (gratuito)
+- [ ] Mostrar CAPTCHA quando:
+  - Rate limit atingido
+  - Comportamento suspeito detectado
+  - Criação de URL anônima
+- [ ] Validar token no backend
+- [ ] Armazenar tentativas falhadas
+
+#### 19.3. Honeypot Fields
+- [ ] Adicionar campos invisíveis no formulário
+  - `email_confirm` (hidden com CSS)
+  - `website` (hidden)
+- [ ] Se preenchidos, rejeitar silenciosamente
+- [ ] Não mostrar erro (confundir bot)
+
+#### 19.4. Fingerprinting
+- [ ] Usar `@fingerprintjs/fingerprintjs`
+- [ ] Gerar fingerprint do dispositivo
+- [ ] Detectar múltiplas contas do mesmo device
+- [ ] Detectar uso de VPN/proxy (opcional)
+
+#### 19.5. Validação de URLs
+- [ ] Verificar se URL de destino é válida
+- [ ] Bloquear URLs maliciosas:
+  - Phishing (usar API do Google Safe Browsing)
+  - Malware
+  - Spam
+- [ ] Bloquear domínios na blacklist
+- [ ] Verificar se URL está acessível (HTTP 200)
+
+#### 19.6. Monitoramento de Abuso
+- [ ] Detectar padrões suspeitos:
+  - Muitas URLs para mesmo destino
+  - Slugs muito similares
+  - Criação em batch
+- [ ] Dashboard admin para revisar atividades
+- [ ] Banir usuários/IPs abusivos
+- [ ] Logs de segurança
+
+**Bibliotecas a instalar:**
+```bash
+npm install @upstash/ratelimit
+npm install @hcaptcha/react-hcaptcha
+npm install @fingerprintjs/fingerprintjs
+```
+
+**Arquivos a criar:**
+- `lib/rate-limit.ts`
+- `lib/captcha.ts`
+- `lib/fingerprint.ts`
+- `lib/url-validation.ts`
+- `components/captcha.tsx`
+- `app/admin/security/page.tsx`
+
+**Arquivos a modificar:**
+- `app/api/urls/create/route.ts` (adicionar validações)
+- `components/url-creator.tsx` (adicionar CAPTCHA)
+
+**Estimativa:** 8-12 horas
+
+---
+
+## 💰 Sprint 10: Monetização com Ads
+
+**Objetivo:** Gerar receita passiva com anúncios discretos na homepage.
+
+**Estimativa:** 4-6 horas  
+**Prioridade:** 🟡 Média
+
+### 20. Anúncios na Homepage 📢
+
+**Objetivo:** Implementar ads discretos que não prejudiquem UX.
+
+**Implementação:**
+
+#### 20.1. Escolher Rede de Anúncios
+- [ ] **Opção 1: Google AdSense** (mais popular)
+  - Aprovação pode demorar
+  - Pagamento: $100 mínimo
+  - CPM: R$ 1-5
+- [ ] **Opção 2: Adstera** (alternativa)
+  - Aprovação rápida
+  - Aceita sites novos
+  - CPM: R$ 0.50-3
+- [ ] **Opção 3: Ezoic** (otimização automática)
+  - Requer 10k visitas/mês
+  - CPM mais alto
+
+**Recomendação:** Começar com Adstera, migrar para AdSense depois.
+
+#### 20.2. Posicionamento dos Anúncios
+- [ ] **Homepage:**
+  - Banner horizontal acima do formulário (728x90 ou 970x90)
+  - Banner vertical na sidebar (300x600)
+  - Native ad no rodapé
+- [ ] **Página de redirect (intermediária):**
+  - Banner durante countdown de 2s
+  - Não bloquear botão "Ir agora"
+- [ ] **Dashboard (apenas free users):**
+  - Banner pequeno no topo (728x90)
+  - Removível com BrotaCoins
+
+#### 20.3. Implementação Técnica
+- [ ] Criar componente `AdBanner`
+  - Props: size, position, className
+  - Lazy loading (não atrasar página)
+  - Placeholder enquanto carrega
+- [ ] Adicionar script da rede de ads
+  - Usar `next/script` com strategy="lazyOnload"
+  - Não bloquear renderização
+- [ ] Condicional: não mostrar para usuários premium
+  - Verificar `user.coins >= X` ou flag `isPremium`
+- [ ] Compliance:
+  - Aviso de cookies (LGPD/GDPR)
+  - Política de privacidade atualizada
+  - Opção de opt-out
+
+#### 20.4. Otimização de Receita
+- [ ] A/B test de posicionamentos
+- [ ] Testar diferentes tamanhos
+- [ ] Monitorar CTR e RPM
+- [ ] Ajustar baseado em performance
+- [ ] Não exagerar (máximo 3 ads por página)
+
+#### 20.5. Experiência do Usuário
+- [ ] Ads discretos e relevantes
+- [ ] Não usar pop-ups intrusivos
+- [ ] Não usar auto-play de vídeo
+- [ ] Não usar ads que empurram conteúdo
+- [ ] Manter site rápido (Lighthouse >90)
+
+**Projeção de Receita:**
+- 1.000 visitas/dia × R$ 2 CPM = R$ 60/mês
+- 5.000 visitas/dia × R$ 2 CPM = R$ 300/mês
+- 10.000 visitas/dia × R$ 2 CPM = R$ 600/mês
+
+**Arquivos a criar:**
+- `components/ad-banner.tsx`
+- `lib/ads.ts`
+- `app/politica-de-privacidade/page.tsx`
+
+**Arquivos a modificar:**
+- `app/page.tsx` (adicionar ads)
+- `app/[slug]/page.tsx` (ad na página de redirect)
+- `app/layout.tsx` (script da rede de ads)
+
+**Estimativa:** 4-6 horas
+
+---
+
+## 🧪 Sprint 11: Testes BDD & Automação
+
+**Objetivo:** Garantir qualidade com testes automatizados completos.
+
+**Estimativa:** 10-14 horas  
+**Prioridade:** 🟡 Média (antes do lançamento)
+
+### 21. Testes BDD (Behavior-Driven Development) 🎭
+
+**Objetivo:** Testes escritos em linguagem natural que descrevem comportamentos.
+
+**Implementação:**
+
+#### 21.1. Setup de BDD
+- [ ] Instalar: `npm install -D @cucumber/cucumber`
+- [ ] Criar estrutura:
+  ```
+  features/
+    ├── criar-url.feature
+    ├── dashboard.feature
+    ├── analytics.feature
+    └── step_definitions/
+        ├── url-steps.ts
+        └── dashboard-steps.ts
+  ```
+
+#### 21.2. Escrever Features
+- [ ] **Feature: Criar URL**
+  ```gherkin
+  Feature: Criar URL encurtada
+    Como usuário
+    Quero criar URLs encurtadas
+    Para compartilhar links facilmente
+
+    Scenario: Criar URL anônima
+      Given estou na homepage
+      When preencho o campo URL com "https://exemplo.com"
+      And clico em "Criar Link"
+      Then vejo a mensagem "Link criado com sucesso!"
+      And vejo o slug gerado
+      And posso copiar o link
+
+    Scenario: Criar URL autenticada
+      Given estou logado
+      And estou na homepage
+      When preencho o campo URL com "https://exemplo.com"
+      And preencho o slug customizado com "meu-link"
+      And clico em "Criar Link"
+      Then vejo a mensagem "Link criado! +2 BrotaCoins"
+      And o slug é "meu-link"
+  ```
+
+- [ ] **Feature: Dashboard**
+  ```gherkin
+  Feature: Visualizar dashboard
+    Como usuário autenticado
+    Quero ver meus links
+    Para gerenciá-los
+
+    Scenario: Ver lista de links
+      Given estou logado
+      And tenho 3 links criados
+      When acesso o dashboard
+      Then vejo 3 cards de links
+      And vejo meu saldo de BrotaCoins
+      And vejo a nuvem de tags
+  ```
+
+- [ ] **Feature: Analytics**
+- [ ] **Feature: Gerenciar Links**
+- [ ] **Feature: BrotaCoins**
+
+#### 21.3. Implementar Step Definitions
+- [ ] Usar Playwright dentro dos steps
+- [ ] Criar helpers reutilizáveis
+- [ ] Mockar APIs externas
+- [ ] Seed de dados de teste
+
+#### 21.4. Integração com CI/CD
+- [ ] Rodar testes BDD no GitHub Actions
+- [ ] Gerar relatórios HTML
+- [ ] Falhar build se testes falharem
+
+**Estimativa:** 6-8 horas
+
+---
+
+### 22. Testes de Tela com Playwright 🎬
+
+**Objetivo:** Testes E2E robustos de todos os fluxos críticos.
+
+**Implementação:**
+
+#### 22.1. Setup Avançado do Playwright
+- [ ] Já instalado: `@playwright/test`
+- [ ] Configurar `playwright.config.ts`:
+  - Múltiplos browsers (Chromium, Firefox, WebKit)
+  - Viewport sizes (desktop, tablet, mobile)
+  - Screenshots on failure
+  - Video recording
+  - Trace on failure
+
+#### 22.2. Testes de Fluxos Principais
+- [ ] **Fluxo: Usuário Anônimo**
+  - Acessar homepage
+  - Criar URL sem login
+  - Copiar link
+  - Acessar link encurtado
+  - Verificar redirect
+
+- [ ] **Fluxo: Autenticação**
+  - Clicar em "Entrar"
+  - Login com Google (mock OAuth)
+  - Verificar redirect para dashboard
+  - Verificar dados do usuário
+
+- [ ] **Fluxo: Gerenciar Links**
+  - Criar link autenticado
+  - Ver no dashboard
+  - Editar destino
+  - Copiar link
+  - Excluir link
+  - Verificar exclusão
+
+- [ ] **Fluxo: Analytics**
+  - Criar link
+  - Acessar link 3x
+  - Abrir analytics
+  - Verificar 3 cliques
+  - Verificar gráficos
+
+- [ ] **Fluxo: BrotaCoins**
+  - Verificar saldo inicial
+  - Criar link (+2 coins)
+  - Verificar novo saldo
+  - Gastar coins em feature
+  - Verificar saldo atualizado
+
+#### 22.3. Testes de Componentes
+- [ ] UrlCard (copiar, visitar, editar, excluir)
+- [ ] TagCloud (click, menu contextual)
+- [ ] UrlCreator (validação, submit)
+- [ ] Analytics charts (interação, filtros)
+
+#### 22.4. Testes de Acessibilidade
+- [ ] Usar `@axe-core/playwright`
+- [ ] Verificar contraste
+- [ ] Verificar ARIA labels
+- [ ] Verificar keyboard navigation
+- [ ] Verificar screen reader compatibility
+
+#### 22.5. Testes de Performance
+- [ ] Lighthouse CI
+- [ ] Métricas Web Vitals:
+  - LCP <2.5s
+  - FID <100ms
+  - CLS <0.1
+- [ ] Falhar se performance degradar
+
+#### 22.6. Testes Visuais (Visual Regression)
+- [ ] Usar `@playwright/test` screenshots
+- [ ] Comparar com baseline
+- [ ] Detectar mudanças visuais não intencionais
+- [ ] Páginas a testar:
+  - Homepage
+  - Dashboard
+  - Analytics
+  - Login
+
+**Bibliotecas a instalar:**
+```bash
+npm install -D @cucumber/cucumber
+npm install -D @axe-core/playwright
+npm install -D @playwright/test
+```
+
+**Arquivos a criar:**
+- `features/**/*.feature`
+- `features/step_definitions/**/*.ts`
+- `tests/e2e/**/*.spec.ts`
+- `tests/visual/**/*.spec.ts`
+- `playwright.config.ts`
+
+**Estimativa:** 4-6 horas
+
+---
+
+## 📊 Sprint 12: Analytics do Sistema
+
+**Objetivo:** Estatísticas gerais de uso da plataforma (não apenas por link).
+
+**Estimativa:** 8-12 horas  
+**Prioridade:** 🟡 Média
+
+### 23. Dashboard de Analytics do Sistema 📈
+
+**Objetivo:** Entender quem usa o Brota.la e como.
+
+**Implementação:**
+
+#### 23.1. Coleta de Dados do Sistema
+- [ ] Criar model `SystemAnalytics`:
+  ```prisma
+  model SystemAnalytics {
+    id          String   @id @default(cuid())
+    date        DateTime @default(now())
+    
+    // Métricas de usuários
+    totalUsers      Int
+    newUsers        Int
+    activeUsers     Int  // últimos 30 dias
+    
+    // Métricas de URLs
+    totalUrls       Int
+    newUrls         Int
+    activeUrls      Int
+    
+    // Métricas de cliques
+    totalClicks     Int
+    uniqueClicks    Int
+    
+    // Métricas de receita
+    coinsSold       Int
+    revenue         Float
+    
+    // Dados demográficos
+    topCountries    Json  // [{country, count}]
+    topCities       Json
+    topDevices      Json
+    topBrowsers     Json
+    topReferers     Json
+  }
+  ```
+
+- [ ] Criar job diário para agregar dados
+  - Usar Vercel Cron Jobs
+  - Rodar às 00:00 UTC
+  - Agregar dados do dia anterior
+
+#### 23.2. Página de Analytics do Sistema
+- [ ] Criar `/admin/analytics` (apenas admin)
+- [ ] Autenticação de admin:
+  - Verificar `user.role === 'ADMIN'`
+  - Adicionar campo `role` no model User
+
+#### 23.3. Métricas Principais
+- [ ] **Cards de Resumo:**
+  - Total de usuários (crescimento %)
+  - Total de URLs criadas (crescimento %)
+  - Total de cliques (crescimento %)
+  - Receita total (crescimento %)
+
+- [ ] **Gráfico: Crescimento ao Longo do Tempo**
+  - Linha: Novos usuários por dia
+  - Linha: Novas URLs por dia
+  - Linha: Cliques por dia
+  - Filtro: 7d, 30d, 90d, 1y, all
+
+- [ ] **Gráfico: Retenção de Usuários**
+  - Cohort analysis
+  - % de usuários que voltam após 1d, 7d, 30d
+
+- [ ] **Gráfico: Funil de Conversão**
+  - Visitantes → Criaram URL → Fizeram login → Compraram coins
+  - Taxa de conversão em cada etapa
+
+#### 23.4. Demografia e Origem
+- [ ] **Mapa Mundial:**
+  - Heatmap de usuários por país
+  - Densidade de cliques
+
+- [ ] **Tabela: Top Países**
+  - País, usuários, URLs, cliques
+
+- [ ] **Tabela: Top Cidades**
+  - Cidade, país, usuários
+
+- [ ] **Gráfico: Dispositivos**
+  - Pizza: Desktop vs Mobile vs Tablet
+  - Evolução ao longo do tempo
+
+- [ ] **Gráfico: Navegadores**
+  - Barras: Chrome, Safari, Firefox, etc.
+
+- [ ] **Gráfico: Sistemas Operacionais**
+  - Barras: Windows, macOS, iOS, Android, Linux
+
+#### 23.5. Origem do Tráfego
+- [ ] **Tabela: Top Referers**
+  - De onde os usuários chegam ao Brota.la
+  - Ex: Google, Instagram, Twitter, direto
+
+- [ ] **Gráfico: Canais de Aquisição**
+  - Orgânico (SEO)
+  - Social (redes sociais)
+  - Direto
+  - Referral
+  - Paid (se houver)
+
+- [ ] **UTM Tracking na Homepage**
+  - Rastrear campanhas de marketing
+  - Ex: `brota.la?utm_source=instagram&utm_campaign=lancamento`
+
+#### 23.6. Comportamento dos Usuários
+- [ ] **Métricas de Engajamento:**
+  - Tempo médio no site
+  - Páginas por sessão
+  - Taxa de rejeição (bounce rate)
+
+- [ ] **Features Mais Usadas:**
+  - % que usam dashboard
+  - % que veem analytics
+  - % que customizam slugs
+  - % que usam QR codes
+
+- [ ] **BrotaCoins:**
+  - Total de coins em circulação
+  - Coins ganhos vs gastos
+  - Features mais compradas
+  - Ticket médio
+
+#### 23.7. Integração com Google Analytics
+- [ ] Instalar: `npm install react-ga4`
+- [ ] Configurar GA4
+- [ ] Eventos customizados:
+  - `url_created`
+  - `url_clicked`
+  - `user_signup`
+  - `coins_purchased`
+  - `feature_unlocked`
+- [ ] Goals e conversões
+
+**Bibliotecas a instalar:**
+```bash
+npm install react-ga4
+npm install recharts  # já instalado
+```
+
+**Arquivos a criar:**
+- `app/admin/analytics/page.tsx`
+- `components/admin/system-metrics.tsx`
+- `components/admin/user-demographics.tsx`
+- `components/admin/traffic-sources.tsx`
+- `lib/system-analytics.ts`
+- `lib/google-analytics.ts`
+
+**Arquivos a modificar:**
+- `prisma/schema.prisma` (adicionar SystemAnalytics e role)
+- `app/layout.tsx` (adicionar GA4)
+
+**Estimativa:** 8-12 horas
+
+---
+
+## 📣 Sprint 13: Marketing & Growth
+
+**Objetivo:** Estratégia completa de divulgação e crescimento.
+
+**Estimativa:** 15-20 horas (execução contínua)  
+**Prioridade:** 🔴 Alta (pós-lançamento)
+
+### 24. Estratégia de Lançamento 🚀
+
+**Objetivo:** Gerar buzz e primeiros usuários.
+
+**Implementação:**
+
+#### 24.1. Pré-Lançamento (2 semanas antes)
+- [ ] **Landing Page de Waitlist**
+  - Criar página "Em breve"
+  - Formulário de email
+  - Benefícios: "Seja um dos primeiros!"
+  - Recompensa: 50 BrotaCoins grátis
+  - Compartilhamento social (ganhe +20 coins por indicação)
+
+- [ ] **Teaser nas Redes Sociais**
+  - Instagram: posts e stories
+  - Twitter/X: thread explicando o problema
+  - TikTok: vídeo curto e divertido
+  - LinkedIn: post para profissionais
+  - Reddit: r/brasil, r/InternetBrasil
+
+- [ ] **Criar Conteúdo**
+  - Blog post: "Por que URLs importam"
+  - Vídeo demo no YouTube
+  - Infográfico: Brota.la vs concorrentes
+
+#### 24.2. Dia do Lançamento (D-Day)
+- [ ] **Product Hunt**
+  - Submeter no Product Hunt
+  - Preparar imagens e GIFs
+  - Responder todos os comentários
+  - Meta: Top 5 do dia
+
+- [ ] **Redes Sociais (Blast)**
+  - Post simultâneo em todas as redes
+  - Hashtags: #BrotaLa #URLShortener #BrasilTech
+  - Marcar influencers e tech communities
+
+- [ ] **Comunidades Tech**
+  - BrazilJS Slack
+  - Grupos de dev no Telegram
+  - Discord de programação
+  - Fóruns brasileiros
+
+- [ ] **Press Release**
+  - Enviar para blogs de tech:
+    - TecMundo
+    - Canaltech
+    - Olhar Digital
+    - Meio Bit
+  - Pitch: "Startup brasileira reinventa encurtadores de URL"
+
+#### 24.3. Pós-Lançamento (primeiras 2 semanas)
+- [ ] **Coletar Feedback**
+  - Formulário de feedback no site
+  - Perguntar: "O que você achou?"
+  - Responder todos os feedbacks
+  - Iterar rapidamente
+
+- [ ] **Primeiros Usuários (Early Adopters)**
+  - Email de boas-vindas
+  - Tutorial interativo
+  - Oferta especial: 100 coins grátis
+  - Pedir para compartilhar
+
+- [ ] **Monitorar Métricas**
+  - Visitas/dia
+  - Signups/dia
+  - URLs criadas/dia
+  - Taxa de conversão
+  - Churn rate
+
+---
+
+### 25. Estratégia de Crescimento Orgânico 🌱
+
+**Objetivo:** Crescer sem gastar com ads (inicialmente).
+
+**Implementação:**
+
+#### 25.1. SEO (Search Engine Optimization)
+- [ ] **On-Page SEO:**
+  - Title tags otimizados
+  - Meta descriptions
+  - Heading structure (H1, H2, H3)
+  - Alt text em imagens
+  - URLs amigáveis
+  - Schema markup (JSON-LD)
+
+- [ ] **Conteúdo:**
+  - Blog com artigos úteis:
+    - "Como criar URLs curtas em português"
+    - "10 dicas para links que convertem"
+    - "Guia completo de UTM parameters"
+  - Atualizar semanalmente
+  - Palavras-chave: "encurtador de url", "url curta", "brota la"
+
+- [ ] **Link Building:**
+  - Guest posts em blogs de tech
+  - Diretórios de startups
+  - Comentar em fóruns (com link na assinatura)
+  - Parcerias com influencers
+
+- [ ] **Technical SEO:**
+  - Sitemap.xml
+  - Robots.txt
+  - Velocidade do site (Lighthouse >90)
+  - Mobile-friendly
+  - HTTPS
+  - Canonical URLs
+
+#### 25.2. Redes Sociais (Orgânico)
+- [ ] **Instagram:**
+  - Perfil: @brotala
+  - Posts 3x/semana:
+    - Dicas de marketing
+    - Cases de uso
+    - Memes relacionados a links
+  - Stories diários
+  - Reels curtos e virais
+  - Hashtags relevantes
+
+- [ ] **Twitter/X:**
+  - Tweets diários
+  - Threads educativos
+  - Responder menções
+  - Participar de conversas tech
+  - Usar trending topics
+
+- [ ] **TikTok:**
+  - Vídeos curtos (15-30s)
+  - Tutoriais rápidos
+  - Trends e challenges
+  - Humor e entretenimento
+  - Meta: 1 vídeo viral
+
+- [ ] **LinkedIn:**
+  - Posts profissionais
+  - Artigos longos
+  - Networking com founders
+  - Grupos de empreendedorismo
+
+- [ ] **YouTube:**
+  - Canal oficial
+  - Tutoriais detalhados
+  - Behind the scenes
+  - Entrevistas com usuários
+  - Meta: 1k inscritos em 3 meses
+
+#### 25.3. Comunidades e Fóruns
+- [ ] **Reddit:**
+  - r/brasil
+  - r/InternetBrasil
+  - r/startups
+  - r/SideProject
+  - Participar genuinamente (não spam)
+
+- [ ] **Discord:**
+  - Criar servidor oficial do Brota.la
+  - Canais: #geral, #suporte, #feedback, #sugestões
+  - Entrar em servidores de tech
+
+- [ ] **Telegram:**
+  - Grupo oficial
+  - Anunciar novidades
+  - Suporte rápido
+
+- [ ] **WhatsApp:**
+  - Comunidade (novo formato)
+  - Avisos de novidades
+
+#### 25.4. Programa de Indicação (Referral)
+- [ ] **Sistema de Referral:**
+  - Cada usuário tem link único: `brota.la?ref=USERNAME`
+  - Indicador ganha: 20 coins por signup
+  - Indicado ganha: 10 coins de bônus
+  - Leaderboard de top referrers
+
+- [ ] **Incentivos:**
+  - 10 indicações → badge "Influencer"
+  - 50 indicações → 500 coins grátis
+  - 100 indicações → feature premium vitalícia
+
+- [ ] **Compartilhamento Fácil:**
+  - Botão "Convidar amigos" no dashboard
+  - Mensagem pré-pronta para WhatsApp
+  - Post pré-pronto para Instagram
+
+#### 25.5. Parcerias Estratégicas
+- [ ] **Influencers:**
+  - Micro-influencers (10k-100k)
+  - Nicho: tech, marketing, empreendedorismo
+  - Oferta: coins grátis + comissão por signup
+
+- [ ] **Agências de Marketing:**
+  - Oferecer plano especial
+  - White-label (futuro)
+  - Comissão por cliente
+
+- [ ] **Escolas e Universidades:**
+  - Oferecer gratuitamente para estudantes
+  - Workshops sobre marketing digital
+  - Parcerias com empresas juniores
+
+- [ ] **Eventos:**
+  - Patrocinar eventos de tech
+  - Palestras sobre URLs e analytics
+  - Booth em feiras
+
+---
+
+### 26. Estratégia de Crescimento Pago 💰
+
+**Objetivo:** Acelerar crescimento com ads (quando houver budget).
+
+**Implementação:**
+
+#### 26.1. Google Ads
+- [ ] **Search Ads:**
+  - Palavras-chave:
+    - "encurtador de url"
+    - "url curta gratis"
+    - "encurtar link"
+  - Budget: R$ 10/dia (teste)
+  - CPC esperado: R$ 0.50-2.00
+
+- [ ] **Display Ads:**
+  - Banners em sites de tech
+  - Remarketing (quem visitou mas não converteu)
+
+#### 26.2. Meta Ads (Facebook/Instagram)
+- [ ] **Objetivos:**
+  - Awareness: alcance e impressões
+  - Consideration: tráfego para o site
+  - Conversion: signups
+
+- [ ] **Segmentação:**
+  - Idade: 18-35
+  - Interesses: marketing digital, tech, empreendedorismo
+  - Localização: Brasil (principais cidades)
+
+- [ ] **Criativos:**
+  - Vídeos curtos (15s)
+  - Carrosséis explicativos
+  - Stories ads
+
+- [ ] **Budget:**
+  - Teste: R$ 20/dia
+  - Escala: R$ 100/dia (se ROI positivo)
+
+#### 26.3. TikTok Ads
+- [ ] Vídeos nativos (não parecer ad)
+- [ ] Spark Ads (boost de posts orgânicos)
+- [ ] Budget: R$ 15/dia
+
+#### 26.4. LinkedIn Ads
+- [ ] Segmentar profissionais de marketing
+- [ ] Sponsored content
+- [ ] Budget: R$ 30/dia (CPC mais alto)
+
+---
+
+### 27. Métricas de Marketing 📊
+
+**Objetivo:** Medir eficácia das estratégias.
+
+**KPIs Principais:**
+- [ ] **Aquisição:**
+  - Visitas/dia
+  - Signups/dia
+  - CAC (Custo de Aquisição por Cliente)
+  - Canais de aquisição (orgânico vs pago)
+
+- [ ] **Ativação:**
+  - % que cria primeira URL
+  - Tempo até primeira URL
+  - % que volta no dia seguinte
+
+- [ ] **Retenção:**
+  - DAU (Daily Active Users)
+  - MAU (Monthly Active Users)
+  - Churn rate
+  - Retention cohorts
+
+- [ ] **Receita:**
+  - MRR (Monthly Recurring Revenue)
+  - ARPU (Average Revenue Per User)
+  - LTV (Lifetime Value)
+  - LTV/CAC ratio (meta: >3)
+
+- [ ] **Referral:**
+  - % de usuários que indicam
+  - Viral coefficient (meta: >1)
+
+**Ferramentas:**
+- [ ] Google Analytics 4
+- [ ] Hotjar (heatmaps, recordings)
+- [ ] Mixpanel (product analytics)
+- [ ] Amplitude (alternativa)
+
+---
+
+### 28. Cronograma de Marketing 📅
+
+**Semana 1-2 (Pré-lançamento):**
+- Criar waitlist
+- Teasers nas redes
+- Preparar materiais
+
+**Semana 3 (Lançamento):**
+- Product Hunt
+- Blast nas redes
+- Press release
+
+**Mês 1:**
+- Coletar feedback
+- Iterar produto
+- Conteúdo orgânico diário
+- Primeiras parcerias
+
+**Mês 2-3:**
+- SEO intensivo
+- Programa de referral
+- Testar ads (pequeno budget)
+- Eventos e networking
+
+**Mês 4-6:**
+- Escalar o que funciona
+- Aumentar budget de ads
+- Parcerias maiores
+- Expansão de conteúdo
+
+**Meta 6 meses:**
+- 10.000 usuários
+- 50.000 URLs criadas
+- R$ 5.000 MRR
+- Presença consolidada nas redes
+
+---
+
+**Arquivos a criar:**
+- `docs/MARKETING_PLAN.md`
+- `docs/SOCIAL_MEDIA_CALENDAR.md`
+- `docs/CONTENT_IDEAS.md`
+- `app/waitlist/page.tsx`
+- `app/blog/page.tsx`
+- `app/blog/[slug]/page.tsx`
+
+**Estimativa:** 15-20 horas (planejamento) + execução contínua
+
+---
+
 ## 📝 Backlog de Melhorias Futuras
 
 ### Features Adicionais
@@ -1018,10 +1911,46 @@ npm install ollama
 **Tempo total:** ~28-40 horas  
 **Meta:** Escala e diferenciação
 
+### 🟡 Prioridade Alta (Pré-Lançamento)
+9. 🛡️ Sprint 9: Segurança & Anti-Bot
+10. 💰 Sprint 10: Monetização com Ads
+11. 🧪 Sprint 11: Testes BDD & Automação
+12. 📊 Sprint 12: Analytics do Sistema
+
+**Tempo total:** ~30-44 horas  
+**Meta:** Segurança, qualidade e insights
+
+### 🔴 Prioridade Crítica (Pós-Lançamento)
+13. 📣 Sprint 13: Marketing & Growth
+
+**Tempo total:** 15-20 horas (planejamento) + execução contínua  
+**Meta:** Crescimento e tração
+
 ### 🔵 Prioridade Baixa (Futuro)
 - Backlog de melhorias futuras
 - Features experimentais
 - Expansão internacional
+
+---
+
+## 📅 Timeline Completo
+
+**Fase 1: MVP (Sprints 1-3)** - 20-30h  
+✅ Produto funcional básico
+
+**Fase 2: Monetização (Sprints 4-5)** - 18-26h  
+💰 Sistema de coins e UX polida
+
+**Fase 3: Diferenciação (Sprints 6-8)** - 28-40h  
+🚀 Features avançadas e IA
+
+**Fase 4: Preparação (Sprints 9-12)** - 30-44h  
+🛡️ Segurança, testes e analytics
+
+**Fase 5: Lançamento (Sprint 13)** - 15-20h + contínuo  
+📣 Marketing e crescimento
+
+**Total estimado:** 111-160 horas (~3-4 meses em part-time)
 
 ---
 
@@ -1064,6 +1993,37 @@ npm install ollama
 - [ ] Error rate <0.1%
 - [ ] Uptime >99.9%
 - [ ] Test coverage >70%
+
+### Sprint 9
+- [ ] 0 incidentes de abuso massivo
+- [ ] Rate limit bloqueia >95% dos bots
+- [ ] CAPTCHA solve rate <5% (bots)
+- [ ] 0 URLs maliciosas criadas
+
+### Sprint 10
+- [ ] Ads geram R$ 100/mês no primeiro mês
+- [ ] CTR dos ads >1%
+- [ ] Lighthouse score >85 (mesmo com ads)
+- [ ] <5% de usuários reclamam de ads
+
+### Sprint 11
+- [ ] 100% dos fluxos críticos cobertos por testes
+- [ ] 0 bugs críticos em produção
+- [ ] CI/CD roda em <10min
+- [ ] Test coverage >80%
+
+### Sprint 12
+- [ ] Dashboard de analytics acessível
+- [ ] Dados atualizados diários
+- [ ] Insights acionáveis identificados
+- [ ] Decisões baseadas em dados
+
+### Sprint 13
+- [ ] 1.000 usuários no primeiro mês
+- [ ] 10.000 URLs criadas
+- [ ] Presença em 3+ redes sociais
+- [ ] 100+ visitas orgânicas/dia (SEO)
+- [ ] Viral coefficient >0.5
 
 ---
 
