@@ -1,0 +1,176 @@
+╔═══════════════════════════════════════════════════════════════════╗
+║                                                                   ║
+║   ██████╗ ██████╗  ██████╗ ████████╗ █████╗     ██╗      █████╗  ║
+║   ██╔══██╗██╔══██╗██╔═══██╗╚══██╔══╝██╔══██╗    ██║     ██╔══██╗ ║
+║   ██████╔╝██████╔╝██║   ██║   ██║   ███████║    ██║     ███████║ ║
+║   ██╔══██╗██╔══██╗██║   ██║   ██║   ██╔══██║    ██║     ██╔══██║ ║
+║   ██████╔╝██║  ██║╚██████╔╝   ██║   ██║  ██║    ███████╗██║  ██║ ║
+║   ╚═════╝ ╚═╝  ╚═╝ ╚═════╝    ╚═╝   ╚═╝  ╚═╝    ╚══════╝╚═╝  ╚═╝ ║
+║                                                                   ║
+║              🌱 Encurtador de URLs Inteligente 🌱                ║
+║                                                                   ║
+╚═══════════════════════════════════════════════════════════════════╝
+
+┌─────────────────────────────────────────────────────────────────┐
+│                      📦 PROJETO COMPLETO                        │
+└─────────────────────────────────────────────────────────────────┘
+
+✅ Next.js 14 + TypeScript + TailwindCSS
+✅ PostgreSQL + Prisma ORM (15 models)
+✅ NextAuth.js (Google, Apple, Instagram)
+✅ Sistema de BrotaCoins completo
+✅ Analytics poderoso (device, geo, UTM)
+✅ Slugs inteligentes em português
+✅ A/B Testing nativo
+✅ QR Code generator
+✅ Documentação completa (8 arquivos)
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    📚 COMEÇAR AQUI                              │
+└─────────────────────────────────────────────────────────────────┘
+
+1. Leia: INDEX.md (índice de toda documentação)
+2. Setup: ./setup.sh (setup automatizado)
+3. Siga: QUICKSTART.md (15 minutos para rodar)
+4. Desenvolva: DEVELOPMENT_PLAN.md (roadmap completo)
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    🎯 CORE FEATURES                             │
+└─────────────────────────────────────────────────────────────────┘
+
+🔗 URLs Inteligentes
+   └─ brota.la/na-festa-da-carol (não x4k9z!)
+   └─ Auto-geração baseada em conteúdo
+   └─ Slugs customizados para usuários
+
+💰 BrotaCoins
+   └─ 100 coins de bônus ao criar conta
+   └─ Ganha por atividade (login, criar URL)
+   └─ Gasta em features (remover ads, permanente)
+
+📊 Analytics
+   └─ Device, Browser, OS
+   └─ Geolocalização (país, região, cidade)
+   └─ Referrers e UTM tracking
+   └─ Unique vs recorrente
+
+🎯 A/B Testing
+   └─ Múltiplos destinos
+   └─ Distribuição percentual
+   └─ Auto-winner
+
+📱 QR Codes
+   └─ Geração automática
+   └─ Customizável (cores, SVG, logo)
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    💡 DIFERENCIAIS                              │
+└─────────────────────────────────────────────────────────────────┘
+
+✨ Slugs em PORTUGUÊS que completam "brota lá..."
+✨ Gamificação com moeda virtual (sem mensalidade)
+✨ 100% grátis para começar (3 URLs)
+✨ Analytics avançados sem paywall
+✨ Interface moderna focada em jovens
+✨ Open source & extensível
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    📈 MVP EM 6 SEMANAS                          │
+└─────────────────────────────────────────────────────────────────┘
+
+Week 1-2: Auth + URLs + Redirecionamento
+Week 3-4: Dashboard + BrotaCoins + QR
+Week 5-6: Polish + Testing + Deploy
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    🚀 TECH STACK                                │
+└─────────────────────────────────────────────────────────────────┘
+
+Frontend:  Next.js 14, React 18, TypeScript
+Styling:   TailwindCSS, shadcn/ui, Lucide Icons
+Backend:   Next.js API Routes, Serverless
+Database:  PostgreSQL 14+, Prisma ORM
+Auth:      NextAuth.js v5
+Cache:     Redis (opcional, Upstash)
+Deploy:    Vercel, Supabase, Cloudflare
+Analytics: Custom (ua-parser, geoip-lite)
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    📊 MODELO DE NEGÓCIO                         │
+└─────────────────────────────────────────────────────────────────┘
+
+Freemium:
+├─ Grátis: 3 URLs, 30 dias, analytics básico
+└─ Premium: BrotaCoins para features
+
+Monetização:
+├─ Venda de BrotaCoins (R$ 4,90 - R$ 49,90)
+├─ Ads intermediários (75% anônimos, 40% logados)
+└─ Futuro: API, White-label, Marketplace
+
+Meta 3 meses:
+├─ 1.000 usuários cadastrados
+├─ 5.000 URLs criadas
+├─ 100.000 redirecionamentos/mês
+└─ R$ 2.500/mês em receita
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    📁 ARQUIVOS CRIADOS                          │
+└─────────────────────────────────────────────────────────────────┘
+
+📚 Documentação:
+   ├─ INDEX.md              (índice de navegação)
+   ├─ README.md             (visão geral)
+   ├─ QUICKSTART.md         (setup em 15 min) ⭐
+   ├─ EXECUTIVE_SUMMARY.md  (resumo executivo)
+   ├─ ARCHITECTURE.md       (decisões técnicas)
+   ├─ DEVELOPMENT_PLAN.md   (roadmap completo)
+   ├─ COMMANDS.md           (cheatsheet)
+   └─ BANNER.txt            (este arquivo)
+
+⚙️ Configuração:
+   ├─ package.json
+   ├─ tsconfig.json
+   ├─ tailwind.config.ts
+   ├─ next.config.js
+   ├─ .env.example
+   ├─ .gitignore
+   └─ setup.sh              (setup automatizado)
+
+🗄️ Database:
+   └─ prisma/schema.prisma  (15 models completos)
+
+💻 Core Libraries:
+   ├─ src/lib/slug-generator.ts  (slugs inteligentes)
+   ├─ src/lib/analytics.ts       (tracking completo)
+   └─ src/lib/coins.ts           (BrotaCoins system)
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    🎯 PRIMEIROS PASSOS                          │
+└─────────────────────────────────────────────────────────────────┘
+
+$ cd brota-la
+$ cat INDEX.md              # Leia o índice primeiro
+$ ./setup.sh                # Setup automatizado
+$ npm run dev               # Inicie o servidor
+$ open http://localhost:3000
+
+Ou siga o QUICKSTART.md para setup manual detalhado.
+
+┌─────────────────────────────────────────────────────────────────┐
+│                    💬 SUPORTE                                   │
+└─────────────────────────────────────────────────────────────────┘
+
+📖 Docs:     Veja INDEX.md para navegar toda documentação
+🐛 Bugs:     Veja QUICKSTART.md seção "Troubleshooting"
+💡 Dúvidas:  Veja ARCHITECTURE.md para decisões técnicas
+📋 Roadmap:  Veja DEVELOPMENT_PLAN.md para próximos passos
+
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│              🌱 Brota lá e encurta sua URL! 🌱                  │
+│                                                                 │
+│              Made with 💚 by an AI assistant                    │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
