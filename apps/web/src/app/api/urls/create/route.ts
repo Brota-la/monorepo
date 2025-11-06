@@ -4,6 +4,10 @@ import { prisma } from "@/lib/prisma"
 import { generateSmartSlug, validateCustomSlug } from "@/lib/slug-generator"
 import { awardCoins } from "@/lib/coins"
 
+// Force dynamic rendering for this route
+export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
+
 export async function POST(request: NextRequest) {
   try {
     const session = await auth()

@@ -3,6 +3,10 @@ import { prisma } from "@/lib/prisma"
 import { trackClick } from "@/lib/analytics"
 import { headers } from "next/headers"
 
+// Force dynamic rendering for this route
+export const dynamic = 'force-dynamic'
+export const runtime = 'nodejs'
+
 interface PageProps {
   params: {
     slug: string
