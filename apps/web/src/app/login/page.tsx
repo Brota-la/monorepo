@@ -1,28 +1,38 @@
 "use client"
 
 import { signIn, useSession } from "next-auth/react"
-import { useRouter } from "next/navigation"
-import { useEffect } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { useEffect, useState, Suspense } from "react"
 
-export default function LoginPage() {
+function LoginContent() {
   const { data: session, status } = useSession()
   const router = useRouter()
+  const searchParams = useSearchParams()
+  const [isRedirecting, setIsRedirecting] = useState(false)
 
   useEffect(() => {
     // If user is already logged in, redirect to dashboard
-    if (status === "authenticated") {
-      router.push("/dashboard")
+    if (status === "authenticated" && !isRedirecting) {
+      setIsRedirecting(true)
+      const callbackUrl = searchParams.get("callbackUrl") || "/dashboard"
+      router.push(callbackUrl)
+      // Force a hard refresh to ensure session is properly loaded
+      setTimeout(() => {
+        window.location.href = callbackUrl
+      }, 100)
     }
-  }, [status, router])
+  }, [status, router, searchParams, isRedirecting])
 
   const handleGoogleSignIn = async () => {
     await signIn("google", { callbackUrl: "/dashboard" })
   }
 
-  if (status === "loading") {
+  if (status === "loading" || isRedirecting) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-500 to-blue-600">
-        <div className="text-white text-xl">Loading...</div>
+        <div className="text-white text-xl">
+          {isRedirecting ? "Redirecting..." : "Loading..."}
+        </div>
       </div>
     )
   }
@@ -74,5 +84,17 @@ export default function LoginPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-purple-500 to-blue-600">
+        <div className="text-white text-xl">Loading...</div>
+      </div>
+    }>
+      <LoginContent />
+    </Suspense>
   )
 }
