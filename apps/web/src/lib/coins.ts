@@ -159,3 +159,85 @@ export interface CoinTransaction {
   purchaseId?: string;
   priceInBrl?: number;
 }
+
+// Award coins to a user
+export async function awardCoins(
+  userId: string,
+  amount: number,
+  type: CoinTransactionType,
+  description: string,
+  relatedUrlId?: string
+): Promise<void> {
+  const { prisma } = await import('./prisma')
+  
+  // Update user's coin balance
+  await prisma.user.update({
+    where: { id: userId },
+    data: {
+      coins: {
+        increment: amount,
+      },
+      totalEarned: {
+        increment: amount,
+      },
+    },
+  })
+  
+  // Record the transaction
+  await prisma.coinTransaction.create({
+    data: {
+      userId,
+      amount,
+      type,
+      description,
+      relatedUrl: relatedUrlId || undefined,
+    },
+  })
+}
+
+// Spend coins from a user
+export async function spendCoins(
+  userId: string,
+  amount: number,
+  type: CoinTransactionType,
+  description: string,
+  relatedUrlId?: string
+): Promise<boolean> {
+  const { prisma } = await import('./prisma')
+  
+  // Check if user has enough coins
+  const user = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { coins: true },
+  })
+  
+  if (!user || user.coins < amount) {
+    return false
+  }
+  
+  // Update user's coin balance
+  await prisma.user.update({
+    where: { id: userId },
+    data: {
+      coins: {
+        decrement: amount,
+      },
+      totalSpent: {
+        increment: amount,
+      },
+    },
+  })
+  
+  // Record the transaction
+  await prisma.coinTransaction.create({
+    data: {
+      userId,
+      amount: -amount, // Negative for spending
+      type,
+      description,
+      relatedUrl: relatedUrlId || undefined,
+    },
+  })
+  
+  return true
+}

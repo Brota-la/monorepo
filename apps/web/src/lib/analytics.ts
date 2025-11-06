@@ -1,5 +1,4 @@
 import { UAParser } from 'ua-parser-js';
-import geoip from 'geoip-lite';
 import crypto from 'crypto';
 
 export interface ClickData {
@@ -58,17 +57,25 @@ export function getGeoLocation(ip: string): {
   region?: string;
   city?: string;
 } {
-  const geo = geoip.lookup(ip);
-  
-  if (!geo) {
+  try {
+    // Lazy load geoip-lite to avoid build-time issues
+    const geoip = require('geoip-lite');
+    const geo = geoip.lookup(ip);
+    
+    if (!geo) {
+      return {};
+    }
+
+    return {
+      country: geo.country,
+      region: geo.region,
+      city: geo.city,
+    };
+  } catch (error) {
+    // Gracefully handle if geoip-lite data is not available
+    console.warn('GeoIP lookup failed:', error);
     return {};
   }
-
-  return {
-    country: geo.country,
-    region: geo.region,
-    city: geo.city,
-  };
 }
 
 // Extrai parâmetros UTM da URL
@@ -159,4 +166,57 @@ export interface UrlStats {
 // Determina se deve mostrar Ad baseado na probabilidade
 export function shouldShowAd(probability: number): boolean {
   return Math.random() < probability;
+}
+
+// Track a click and save to database
+export async function trackClick(
+  urlId: string,
+  destinationId: string,
+  data: {
+    userAgent: string
+    referer: string
+    ip: string
+  }
+): Promise<void> {
+  const { prisma } = await import('./prisma')
+  
+  // Generate session ID
+  const sessionId = generateSessionId(data.ip, data.userAgent)
+  
+  // Parse user agent
+  const { device, os, browser } = parseUserAgent(data.userAgent)
+  
+  // Get geolocation
+  const { country, region, city } = getGeoLocation(data.ip)
+  
+  // Check if this is a unique click (first time this session visits this URL)
+  const existingClick = await prisma.click.findFirst({
+    where: {
+      urlId,
+      sessionId,
+    },
+  })
+  
+  const isUnique = !existingClick
+  
+  // Save click to database
+  await prisma.click.create({
+    data: {
+      urlId,
+      destinationId,
+      sessionId,
+      isUnique,
+      adShown: false, // TODO: Implement ad logic
+      adClicked: false,
+      device,
+      os,
+      browser,
+      userAgent: data.userAgent,
+      country,
+      region,
+      city,
+      ipHash: hashIp(data.ip),
+      referer: data.referer || undefined,
+    },
+  })
 }
