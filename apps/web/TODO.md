@@ -412,7 +412,7 @@ npm install @types/leaflet -D
 - [ ] Registrar transação em `CoinTransaction`
 
 #### 8.2. URL Permanente
-- [ ] Custo: 20 coins
+- [ ] Custo: 1000 coins
 - [ ] Remover data de expiração (`Url.expiresAt = null`)
 - [ ] Badge "Permanente" no dashboard
 
@@ -623,95 +623,6 @@ npm install next-themes
 
 ---
 
-### 13. Domínio Customizado 🌐
-
-**Objetivo:** Permitir uso de domínio próprio (ex: `link.minhaempresa.com`).
-
-**Implementação:**
-- [ ] Criar model `CustomDomain`:
-  - userId, domain, verified, createdAt
-- [ ] Página de configuração: `/dashboard/domains`
-  - Input para adicionar domínio
-  - Instruções de configuração DNS:
-    - CNAME apontando para brota.la
-    - TXT record para verificação
-  - Botão "Verificar DNS"
-  - Lista de domínios configurados
-- [ ] Verificação de DNS
-  - Usar biblioteca `dns` do Node.js
-  - Verificar CNAME e TXT records
-  - Marcar como `verified = true`
-- [ ] SSL automático
-  - Usar Let's Encrypt via Vercel/Cloudflare
-  - Ou integrar com Caddy/Traefik
-- [ ] Middleware para detectar domínio customizado
-  - Extrair slug da URL
-  - Buscar URL associada ao domínio
-  - Redirecionar normalmente
-- [ ] Custo: 100 coins ou R$ 9,90/mês
-
-**Arquivos a criar:**
-- `app/dashboard/domains/page.tsx`
-- `app/api/domains/add/route.ts`
-- `app/api/domains/verify/route.ts`
-- `lib/dns-verification.ts`
-- `middleware.ts` (modificar)
-
-**Estimativa:** 6-8 horas
-
----
-
-### 14. API Pública REST 🔌
-
-**Objetivo:** Permitir integração programática com o Brota.la.
-
-**Implementação:**
-- [ ] Criar sistema de API Keys
-  - Model `ApiKey`: userId, key, name, createdAt, lastUsedAt
-  - Gerar keys com `crypto.randomBytes(32)`
-  - Página: `/dashboard/api-keys`
-- [ ] Endpoints REST:
-  - `POST /api/v1/urls` - Criar URL
-  - `GET /api/v1/urls` - Listar URLs
-  - `GET /api/v1/urls/:id` - Detalhes de URL
-  - `PATCH /api/v1/urls/:id` - Atualizar URL
-  - `DELETE /api/v1/urls/:id` - Excluir URL
-  - `GET /api/v1/urls/:id/stats` - Estatísticas
-- [ ] Autenticação via API Key
-  - Header: `Authorization: Bearer <api_key>`
-  - Middleware para validar key
-- [ ] Rate limiting
-  - 100 requests/hora (free)
-  - 1000 requests/hora (premium)
-  - Usar `@upstash/ratelimit` ou Redis
-- [ ] Documentação OpenAPI/Swagger
-  - Gerar automaticamente com `swagger-jsdoc`
-  - Página: `/docs/api`
-  - Exemplos de código (cURL, JS, Python)
-- [ ] SDKs (opcional):
-  - JavaScript/TypeScript
-  - Python
-  - PHP
-
-**Bibliotecas a instalar:**
-```bash
-npm install @upstash/ratelimit
-npm install swagger-jsdoc swagger-ui-react
-```
-
-**Arquivos a criar:**
-- `app/api/v1/urls/route.ts`
-- `app/api/v1/urls/[id]/route.ts`
-- `app/api/v1/urls/[id]/stats/route.ts`
-- `app/dashboard/api-keys/page.tsx`
-- `app/docs/api/page.tsx`
-- `lib/api-auth.ts`
-- `lib/rate-limit.ts`
-
-**Estimativa:** 8-10 horas
-
----
-
 ## 🤖 Sprint 7: IA & Automação (FUTURO)
 
 **Objetivo:** Usar LLM para gerar slugs mais naturais e inteligentes.
@@ -719,9 +630,9 @@ npm install swagger-jsdoc swagger-ui-react
 **Estimativa:** 6-10 horas  
 **Prioridade:** 🔵 Futuro (pós-lançamento)
 
-### 15. Geração de Slugs com LLM 🧠
+### 13. Geração de Slugs com LLM 🧠
 
-**Problema Atual:**
+**Problema Atual:
 - Slugs são gerados com padrões estáticos (contextPatterns)
 - Nem sempre são naturais: "na-festa-carol" vs "na-festa-da-carol"
 - Limitado a padrões pré-definidos
@@ -733,7 +644,7 @@ npm install swagger-jsdoc swagger-ui-react
 
 **Implementação:**
 
-#### 15.1. Escolher Provedor de LLM
+#### 13.1. Escolher Provedor de LLM
 - [ ] Opção 1: OpenAI GPT-4o-mini (rápido e barato)
 - [ ] Opção 2: Anthropic Claude 3 Haiku (alternativa)
 - [ ] Opção 3: Groq (ultra-rápido, gratuito)
@@ -741,7 +652,7 @@ npm install swagger-jsdoc swagger-ui-react
 
 **Recomendação:** Groq (Llama 3.1 70B) - rápido, gratuito, bom para português
 
-#### 15.2. Criar Função de Geração com LLM
+#### 13.2. Criar Função de Geração com LLM
 - [ ] Criar `lib/slug-generator-ai.ts`
 - [ ] Função `generateSlugWithAI(url: string, metadata: PageMetadata): Promise<string>`
 - [ ] Prompt engineering:
@@ -777,21 +688,21 @@ npm install swagger-jsdoc swagger-ui-react
   Gere APENAS o slug, sem explicações.
   ```
 
-#### 15.3. Implementar com Fallback
+#### 13.3. Implementar com Fallback
 - [ ] Tentar gerar com LLM primeiro
 - [ ] Se falhar ou demorar >2s, usar gerador estático
 - [ ] Cache de slugs gerados (evitar chamadas repetidas)
 - [ ] Validar output do LLM (regex, tamanho, etc)
 - [ ] Adicionar variação se slug já existe
 
-#### 15.4. Configuração e Custos
+#### 13.4. Configuração e Custos
 - [ ] Variável de ambiente: `AI_PROVIDER` (openai, groq, local)
 - [ ] Variável de ambiente: `AI_API_KEY`
 - [ ] Monitorar custos (se usar OpenAI)
 - [ ] Rate limiting (evitar abuso)
 - [ ] Feature flag: `ENABLE_AI_SLUGS` (ativar gradualmente)
 
-#### 15.5. Comparação e Melhoria
+#### 13.5. Comparação e Melhoria
 - [ ] A/B test: slugs AI vs estáticos
 - [ ] Métricas:
   - Taxa de cliques (CTR)
@@ -849,23 +760,23 @@ npm install ollama
 **Estimativa:** 10-14 horas  
 **Prioridade:** 🟢 Baixa (pós-lançamento)
 
-### 16. Otimizações de Performance ⚡
+### 14. Otimizações de Performance ⚡
 
-#### 16.1. Otimizar Queries do Prisma
+#### 14.1. Otimizar Queries do Prisma
 - [ ] Adicionar `select` em todas as queries (buscar apenas campos necessários)
 - [ ] Evitar `include` desnecessários
 - [ ] Usar `findUnique` ao invés de `findFirst` quando possível
 - [ ] Implementar paginação em listas longas
 - [ ] Usar `cursor-based pagination` para performance
 
-#### 16.2. Adicionar Índices no Banco
+#### 14.2. Adicionar Índices no Banco
 - [ ] Índice em `Url.slug` (já existe como unique)
 - [ ] Índice em `Url.userId` (para queries de dashboard)
 - [ ] Índice composto em `Click(urlId, createdAt)` (para analytics)
 - [ ] Índice em `Click.sessionId` (para unique visitors)
 - [ ] Índice em UTM fields (se adicionados)
 
-#### 16.3. Implementar Cache com Redis
+#### 14.3. Implementar Cache com Redis
 - [ ] Instalar: `npm install ioredis`
 - [ ] Cache de links populares (top 100)
   - TTL: 5 minutos
@@ -877,7 +788,7 @@ npm install ollama
   - TTL: 24 horas
   - Evitar refetch constante
 
-#### 16.4. CDN para Assets Estáticos
+#### 14.4. CDN para Assets Estáticos
 - [ ] Configurar Vercel Edge Network (automático)
 - [ ] Ou usar Cloudflare CDN
 - [ ] Otimizar imagens com Next.js Image
@@ -888,9 +799,9 @@ npm install ollama
 
 ---
 
-### 17. Testes Automatizados 🧪
+### 15. Testes Automatizados 🧪
 
-#### 17.1. Testes Unitários (Jest)
+#### 15.1. Testes Unitários (Jest)
 - [ ] Instalar: `npm install -D jest @testing-library/react @testing-library/jest-dom`
 - [ ] Testar funções puras:
   - `slug-generator.ts`
@@ -902,7 +813,7 @@ npm install ollama
   - `CopyUrlButton`
 - [ ] Coverage mínimo: 70%
 
-#### 17.2. Testes de Integração (API)
+#### 15.2. Testes de Integração (API)
 - [ ] Testar endpoints:
   - `POST /api/urls/create`
   - `GET /api/urls/list`
@@ -911,7 +822,7 @@ npm install ollama
 - [ ] Usar banco de teste (SQLite ou Postgres test)
 - [ ] Mockar serviços externos (LLM, payment)
 
-#### 17.3. Testes E2E (Playwright)
+#### 15.3. Testes E2E (Playwright)
 - [ ] Instalar: `npm install -D @playwright/test`
 - [ ] Testar fluxos principais:
   - Login com Google
@@ -926,28 +837,28 @@ npm install ollama
 
 ---
 
-### 18. Monitoramento & Observabilidade 📡
+### 16. Monitoramento & Observabilidade 📡
 
-#### 18.1. Error Tracking (Sentry)
+#### 16.1. Error Tracking (Sentry)
 - [ ] Instalar: `npm install @sentry/nextjs`
 - [ ] Configurar Sentry
 - [ ] Capturar erros frontend e backend
 - [ ] Source maps para debugging
 - [ ] Alertas no Slack/email
 
-#### 18.2. Performance Monitoring
+#### 16.2. Performance Monitoring
 - [ ] Vercel Analytics (já incluso)
 - [ ] Web Vitals tracking
 - [ ] API response times
 - [ ] Database query times
 
-#### 18.3. Logs Estruturados
+#### 16.3. Logs Estruturados
 - [ ] Usar `pino` ou `winston`
 - [ ] Formato JSON
 - [ ] Níveis: debug, info, warn, error
 - [ ] Enviar para serviço (Datadog, Logtail)
 
-#### 18.4. Alertas
+#### 16.4. Alertas
 - [ ] Alerta se error rate > 5%
 - [ ] Alerta se response time > 2s
 - [ ] Alerta se database down
@@ -964,13 +875,13 @@ npm install ollama
 **Estimativa:** 8-12 horas  
 **Prioridade:** 🔴 Alta (antes do lançamento)
 
-### 19. Proteção contra Bots 🤖
+### 17. Proteção contra Bots 🤖
 
 **Objetivo:** Prevenir criação massiva de URLs por bots e scrapers.
 
 **Implementação:**
 
-#### 19.1. Rate Limiting
+#### 17.1. Rate Limiting
 - [ ] Instalar: `npm install @upstash/ratelimit`
 - [ ] Criar `lib/rate-limit.ts`
 - [ ] Limites por IP:
@@ -983,7 +894,7 @@ npm install ollama
 - [ ] Header `Retry-After` com tempo de espera
 - [ ] Armazenar em Redis (Upstash)
 
-#### 19.2. CAPTCHA
+#### 17.2. CAPTCHA
 - [ ] Integrar hCaptcha ou reCAPTCHA v3
   - Opção 1: hCaptcha (privacy-friendly)
   - Opção 2: reCAPTCHA v3 (invisível)
@@ -995,20 +906,20 @@ npm install ollama
 - [ ] Validar token no backend
 - [ ] Armazenar tentativas falhadas
 
-#### 19.3. Honeypot Fields
+#### 17.3. Honeypot Fields
 - [ ] Adicionar campos invisíveis no formulário
   - `email_confirm` (hidden com CSS)
   - `website` (hidden)
 - [ ] Se preenchidos, rejeitar silenciosamente
 - [ ] Não mostrar erro (confundir bot)
 
-#### 19.4. Fingerprinting
+#### 17.4. Fingerprinting
 - [ ] Usar `@fingerprintjs/fingerprintjs`
 - [ ] Gerar fingerprint do dispositivo
 - [ ] Detectar múltiplas contas do mesmo device
 - [ ] Detectar uso de VPN/proxy (opcional)
 
-#### 19.5. Validação de URLs
+#### 17.5. Validação de URLs
 - [ ] Verificar se URL de destino é válida
 - [ ] Bloquear URLs maliciosas:
   - Phishing (usar API do Google Safe Browsing)
@@ -1017,7 +928,7 @@ npm install ollama
 - [ ] Bloquear domínios na blacklist
 - [ ] Verificar se URL está acessível (HTTP 200)
 
-#### 19.6. Monitoramento de Abuso
+#### 17.6. Monitoramento de Abuso
 - [ ] Detectar padrões suspeitos:
   - Muitas URLs para mesmo destino
   - Slugs muito similares
@@ -1056,13 +967,13 @@ npm install @fingerprintjs/fingerprintjs
 **Estimativa:** 4-6 horas  
 **Prioridade:** 🟡 Média
 
-### 20. Anúncios na Homepage 📢
+### 18. Anúncios na Homepage 📢
 
 **Objetivo:** Implementar ads discretos que não prejudiquem UX.
 
 **Implementação:**
 
-#### 20.1. Escolher Rede de Anúncios
+#### 18.1. Escolher Rede de Anúncios
 - [ ] **Opção 1: Google AdSense** (mais popular)
   - Aprovação pode demorar
   - Pagamento: $100 mínimo
@@ -1077,7 +988,7 @@ npm install @fingerprintjs/fingerprintjs
 
 **Recomendação:** Começar com Adstera, migrar para AdSense depois.
 
-#### 20.2. Posicionamento dos Anúncios
+#### 18.2. Posicionamento dos Anúncios
 - [ ] **Homepage:**
   - Banner horizontal acima do formulário (728x90 ou 970x90)
   - Banner vertical na sidebar (300x600)
@@ -1089,7 +1000,7 @@ npm install @fingerprintjs/fingerprintjs
   - Banner pequeno no topo (728x90)
   - Removível com BrotaCoins
 
-#### 20.3. Implementação Técnica
+#### 18.3. Implementação Técnica
 - [ ] Criar componente `AdBanner`
   - Props: size, position, className
   - Lazy loading (não atrasar página)
@@ -1104,14 +1015,14 @@ npm install @fingerprintjs/fingerprintjs
   - Política de privacidade atualizada
   - Opção de opt-out
 
-#### 20.4. Otimização de Receita
+#### 18.4. Otimização de Receita
 - [ ] A/B test de posicionamentos
 - [ ] Testar diferentes tamanhos
 - [ ] Monitorar CTR e RPM
 - [ ] Ajustar baseado em performance
 - [ ] Não exagerar (máximo 3 ads por página)
 
-#### 20.5. Experiência do Usuário
+#### 18.5. Experiência do Usuário
 - [ ] Ads discretos e relevantes
 - [ ] Não usar pop-ups intrusivos
 - [ ] Não usar auto-play de vídeo
@@ -1144,13 +1055,13 @@ npm install @fingerprintjs/fingerprintjs
 **Estimativa:** 10-14 horas  
 **Prioridade:** 🟡 Média (antes do lançamento)
 
-### 21. Testes BDD (Behavior-Driven Development) 🎭
+### 19. Testes BDD (Behavior-Driven Development) 🎭
 
 **Objetivo:** Testes escritos em linguagem natural que descrevem comportamentos.
 
 **Implementação:**
 
-#### 21.1. Setup de BDD
+#### 19.1. Setup de BDD
 - [ ] Instalar: `npm install -D @cucumber/cucumber`
 - [ ] Criar estrutura:
   ```
@@ -1163,7 +1074,7 @@ npm install @fingerprintjs/fingerprintjs
         └── dashboard-steps.ts
   ```
 
-#### 21.2. Escrever Features
+#### 19.2. Escrever Features
 - [ ] **Feature: Criar URL**
   ```gherkin
   Feature: Criar URL encurtada
@@ -1209,13 +1120,13 @@ npm install @fingerprintjs/fingerprintjs
 - [ ] **Feature: Gerenciar Links**
 - [ ] **Feature: BrotaCoins**
 
-#### 21.3. Implementar Step Definitions
+#### 19.3. Implementar Step Definitions
 - [ ] Usar Playwright dentro dos steps
 - [ ] Criar helpers reutilizáveis
 - [ ] Mockar APIs externas
 - [ ] Seed de dados de teste
 
-#### 21.4. Integração com CI/CD
+#### 19.4. Integração com CI/CD
 - [ ] Rodar testes BDD no GitHub Actions
 - [ ] Gerar relatórios HTML
 - [ ] Falhar build se testes falharem
@@ -1224,13 +1135,13 @@ npm install @fingerprintjs/fingerprintjs
 
 ---
 
-### 22. Testes de Tela com Playwright 🎬
+### 20. Testes de Tela com Playwright 🎬
 
 **Objetivo:** Testes E2E robustos de todos os fluxos críticos.
 
 **Implementação:**
 
-#### 22.1. Setup Avançado do Playwright
+#### 20.1. Setup Avançado do Playwright
 - [ ] Já instalado: `@playwright/test`
 - [ ] Configurar `playwright.config.ts`:
   - Múltiplos browsers (Chromium, Firefox, WebKit)
@@ -1239,7 +1150,7 @@ npm install @fingerprintjs/fingerprintjs
   - Video recording
   - Trace on failure
 
-#### 22.2. Testes de Fluxos Principais
+#### 20.2. Testes de Fluxos Principais
 - [ ] **Fluxo: Usuário Anônimo**
   - Acessar homepage
   - Criar URL sem login
@@ -1275,20 +1186,20 @@ npm install @fingerprintjs/fingerprintjs
   - Gastar coins em feature
   - Verificar saldo atualizado
 
-#### 22.3. Testes de Componentes
+#### 20.3. Testes de Componentes
 - [ ] UrlCard (copiar, visitar, editar, excluir)
 - [ ] TagCloud (click, menu contextual)
 - [ ] UrlCreator (validação, submit)
 - [ ] Analytics charts (interação, filtros)
 
-#### 22.4. Testes de Acessibilidade
+#### 20.4. Testes de Acessibilidade
 - [ ] Usar `@axe-core/playwright`
 - [ ] Verificar contraste
 - [ ] Verificar ARIA labels
 - [ ] Verificar keyboard navigation
 - [ ] Verificar screen reader compatibility
 
-#### 22.5. Testes de Performance
+#### 20.5. Testes de Performance
 - [ ] Lighthouse CI
 - [ ] Métricas Web Vitals:
   - LCP <2.5s
@@ -1296,7 +1207,7 @@ npm install @fingerprintjs/fingerprintjs
   - CLS <0.1
 - [ ] Falhar se performance degradar
 
-#### 22.6. Testes Visuais (Visual Regression)
+#### 20.6. Testes Visuais (Visual Regression)
 - [ ] Usar `@playwright/test` screenshots
 - [ ] Comparar com baseline
 - [ ] Detectar mudanças visuais não intencionais
@@ -1331,13 +1242,13 @@ npm install -D @playwright/test
 **Estimativa:** 8-12 horas  
 **Prioridade:** 🟡 Média
 
-### 23. Dashboard de Analytics do Sistema 📈
+### 21. Dashboard de Analytics do Sistema 📈
 
 **Objetivo:** Entender quem usa o Brota.la e como.
 
 **Implementação:**
 
-#### 23.1. Coleta de Dados do Sistema
+#### 21.1. Coleta de Dados do Sistema
 - [ ] Criar model `SystemAnalytics`:
   ```prisma
   model SystemAnalytics {
@@ -1376,13 +1287,13 @@ npm install -D @playwright/test
   - Rodar às 00:00 UTC
   - Agregar dados do dia anterior
 
-#### 23.2. Página de Analytics do Sistema
+#### 21.2. Página de Analytics do Sistema
 - [ ] Criar `/admin/analytics` (apenas admin)
 - [ ] Autenticação de admin:
   - Verificar `user.role === 'ADMIN'`
   - Adicionar campo `role` no model User
 
-#### 23.3. Métricas Principais
+#### 21.3. Métricas Principais
 - [ ] **Cards de Resumo:**
   - Total de usuários (crescimento %)
   - Total de URLs criadas (crescimento %)
@@ -1403,7 +1314,7 @@ npm install -D @playwright/test
   - Visitantes → Criaram URL → Fizeram login → Compraram coins
   - Taxa de conversão em cada etapa
 
-#### 23.4. Demografia e Origem
+#### 21.4. Demografia e Origem
 - [ ] **Mapa Mundial:**
   - Heatmap de usuários por país
   - Densidade de cliques
@@ -1424,7 +1335,7 @@ npm install -D @playwright/test
 - [ ] **Gráfico: Sistemas Operacionais**
   - Barras: Windows, macOS, iOS, Android, Linux
 
-#### 23.5. Origem do Tráfego
+#### 21.5. Origem do Tráfego
 - [ ] **Tabela: Top Referers**
   - De onde os usuários chegam ao Brota.la
   - Ex: Google, Instagram, Twitter, direto
@@ -1440,7 +1351,7 @@ npm install -D @playwright/test
   - Rastrear campanhas de marketing
   - Ex: `brota.la?utm_source=instagram&utm_campaign=lancamento`
 
-#### 23.6. Comportamento dos Usuários
+#### 21.6. Comportamento dos Usuários
 - [ ] **Métricas de Engajamento:**
   - Tempo médio no site
   - Páginas por sessão
@@ -1458,7 +1369,7 @@ npm install -D @playwright/test
   - Features mais compradas
   - Ticket médio
 
-#### 23.7. Integração com Google Analytics
+#### 21.7. Integração com Google Analytics
 - [ ] Instalar: `npm install react-ga4`
 - [ ] Configurar GA4
 - [ ] Eventos customizados:
@@ -1498,13 +1409,13 @@ npm install recharts  # já instalado
 **Estimativa:** 15-20 horas (execução contínua)  
 **Prioridade:** 🔴 Alta (pós-lançamento)
 
-### 24. Estratégia de Lançamento 🚀
+### 22. Estratégia de Lançamento 🚀
 
 **Objetivo:** Gerar buzz e primeiros usuários.
 
 **Implementação:**
 
-#### 24.1. Pré-Lançamento (2 semanas antes)
+#### 22.1. Pré-Lançamento (2 semanas antes)
 - [ ] **Landing Page de Waitlist**
   - Criar página "Em breve"
   - Formulário de email
@@ -1524,7 +1435,7 @@ npm install recharts  # já instalado
   - Vídeo demo no YouTube
   - Infográfico: Brota.la vs concorrentes
 
-#### 24.2. Dia do Lançamento (D-Day)
+#### 22.2. Dia do Lançamento (D-Day)
 - [ ] **Product Hunt**
   - Submeter no Product Hunt
   - Preparar imagens e GIFs
@@ -1550,7 +1461,7 @@ npm install recharts  # já instalado
     - Meio Bit
   - Pitch: "Startup brasileira reinventa encurtadores de URL"
 
-#### 24.3. Pós-Lançamento (primeiras 2 semanas)
+#### 22.3. Pós-Lançamento (primeiras 2 semanas)
 - [ ] **Coletar Feedback**
   - Formulário de feedback no site
   - Perguntar: "O que você achou?"
@@ -1572,13 +1483,13 @@ npm install recharts  # já instalado
 
 ---
 
-### 25. Estratégia de Crescimento Orgânico 🌱
+### 23. Estratégia de Crescimento Orgânico 🌱
 
 **Objetivo:** Crescer sem gastar com ads (inicialmente).
 
 **Implementação:**
 
-#### 25.1. SEO (Search Engine Optimization)
+#### 23.1. SEO (Search Engine Optimization)
 - [ ] **On-Page SEO:**
   - Title tags otimizados
   - Meta descriptions
@@ -1609,7 +1520,7 @@ npm install recharts  # já instalado
   - HTTPS
   - Canonical URLs
 
-#### 25.2. Redes Sociais (Orgânico)
+#### 23.2. Redes Sociais (Orgânico)
 - [ ] **Instagram:**
   - Perfil: @brotala
   - Posts 3x/semana:
@@ -1647,7 +1558,7 @@ npm install recharts  # já instalado
   - Entrevistas com usuários
   - Meta: 1k inscritos em 3 meses
 
-#### 25.3. Comunidades e Fóruns
+#### 23.3. Comunidades e Fóruns
 - [ ] **Reddit:**
   - r/brasil
   - r/InternetBrasil
@@ -1669,7 +1580,7 @@ npm install recharts  # já instalado
   - Comunidade (novo formato)
   - Avisos de novidades
 
-#### 25.4. Programa de Indicação (Referral)
+#### 23.4. Programa de Indicação (Referral)
 - [ ] **Sistema de Referral:**
   - Cada usuário tem link único: `brota.la?ref=USERNAME`
   - Indicador ganha: 20 coins por signup
@@ -1686,7 +1597,7 @@ npm install recharts  # já instalado
   - Mensagem pré-pronta para WhatsApp
   - Post pré-pronto para Instagram
 
-#### 25.5. Parcerias Estratégicas
+#### 23.5. Parcerias Estratégicas
 - [ ] **Influencers:**
   - Micro-influencers (10k-100k)
   - Nicho: tech, marketing, empreendedorismo
@@ -1709,13 +1620,13 @@ npm install recharts  # já instalado
 
 ---
 
-### 26. Estratégia de Crescimento Pago 💰
+### 24. Estratégia de Crescimento Pago 💰
 
 **Objetivo:** Acelerar crescimento com ads (quando houver budget).
 
 **Implementação:**
 
-#### 26.1. Google Ads
+#### 24.1. Google Ads
 - [ ] **Search Ads:**
   - Palavras-chave:
     - "encurtador de url"
@@ -1728,7 +1639,7 @@ npm install recharts  # já instalado
   - Banners em sites de tech
   - Remarketing (quem visitou mas não converteu)
 
-#### 26.2. Meta Ads (Facebook/Instagram)
+#### 24.2. Meta Ads (Facebook/Instagram)
 - [ ] **Objetivos:**
   - Awareness: alcance e impressões
   - Consideration: tráfego para o site
@@ -1748,19 +1659,19 @@ npm install recharts  # já instalado
   - Teste: R$ 20/dia
   - Escala: R$ 100/dia (se ROI positivo)
 
-#### 26.3. TikTok Ads
+#### 24.3. TikTok Ads
 - [ ] Vídeos nativos (não parecer ad)
 - [ ] Spark Ads (boost de posts orgânicos)
 - [ ] Budget: R$ 15/dia
 
-#### 26.4. LinkedIn Ads
+#### 24.4. LinkedIn Ads
 - [ ] Segmentar profissionais de marketing
 - [ ] Sponsored content
 - [ ] Budget: R$ 30/dia (CPC mais alto)
 
 ---
 
-### 27. Métricas de Marketing 📊
+### 25. Métricas de Marketing 📊
 
 **Objetivo:** Medir eficácia das estratégias.
 
@@ -1800,7 +1711,7 @@ npm install recharts  # já instalado
 
 ---
 
-### 28. Cronograma de Marketing 📅
+### 26. Cronograma de Marketing 📅
 
 **Semana 1-2 (Pré-lançamento):**
 - Criar waitlist
