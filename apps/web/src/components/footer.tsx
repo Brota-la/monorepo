@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 
 const FOOTER_PHRASES = [
   "Feito com 💚 pra quem tá sempre brotando por aí.",
+  "Reduzindo links, aumentando a amizade 💚.",
   "🌱 Onde os links viram rolês.",
   "🌱 Menos link, mais convite.",
   "🌱 Brota lá e descomplica como num rolê entre amigos.",
