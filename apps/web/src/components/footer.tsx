@@ -7,7 +7,7 @@ const FOOTER_PHRASES = [
   "🌱 Onde os links viram rolês.",
   "🌱 Menos link, mais convite.",
   "🌱 Brota lá e descomplica como num rolê entre amigos.",
-  "🌱 O link que chama.",
+  "🌱 O link que convida.",
   "Descomplicou? 🌱",
   "Só brota 💚",
 ]

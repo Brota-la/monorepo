@@ -263,7 +263,7 @@ export function validateCustomSlug(slug: string): { valid: boolean; error?: stri
   }
   
   // Verifica se contém apenas caracteres válidos
-  if (!/^[a-z0-9-]+$/.test(cleanSlug)) {
+  if (!/^[a-z0-9- ]+$/.test(cleanSlug)) {
     return { valid: false, error: 'Use apenas letras, números e hífens' };
   }
   

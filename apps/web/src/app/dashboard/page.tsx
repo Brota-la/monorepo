@@ -151,7 +151,7 @@ export default async function DashboardPage() {
         {/* Footer */}
         <div className="mt-12 pt-8 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-4">
           <div className="text-sm text-gray-600">
-            Você entrou como: <span className="font-medium text-gray-900">{user.email}</span>
+            <span className="font-medium text-gray-900">{user.email}</span>
           </div>
           <SignOutButton />
         </div>
