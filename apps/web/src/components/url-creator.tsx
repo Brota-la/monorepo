@@ -4,6 +4,19 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 
+// Helper function to format text as slug
+function formatAsSlug(text: string): string {
+  return text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '') // Remove accents
+    .toLowerCase()
+    .trim()
+    .replace(/[^\w\s-]/g, '') // Remove special characters
+    .replace(/[\s_]+/g, '-') // Replace spaces and underscores with hyphens
+    .replace(/-+/g, '-') // Replace multiple hyphens with single hyphen
+    .replace(/^-+|-+$/g, '') // Remove hyphens from start and end
+}
+
 export default function UrlCreator() {
   const [url, setUrl] = useState("")
   const [customSlug, setCustomSlug] = useState("")
@@ -33,8 +46,8 @@ export default function UrlCreator() {
         },
         body: JSON.stringify({
           destinationUrl: url,
-          // Only send customSlug if user is authenticated
-          customSlug: isAuthenticated && customSlug ? customSlug : undefined,
+          // Only send customSlug if user is authenticated, format it before sending
+          customSlug: isAuthenticated && customSlug ? formatAsSlug(customSlug) : undefined,
         }),
       })
 
@@ -110,7 +123,7 @@ export default function UrlCreator() {
               />
             </div>
             <p className="text-xs text-gray-500 mt-1">
-              Deixe em branco para gerar automaticamente
+              Use apenas letras, números e hífens. Deixe em branco para gerar automaticamente.
             </p>
           </div>
         )}
