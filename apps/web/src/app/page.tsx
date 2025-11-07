@@ -63,26 +63,12 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Status */}
-        <div className="text-center">
-          <div className="inline-block bg-blue-100 border-2 border-blue-400 rounded-lg px-6 py-4">
-            <p className="text-blue-800 font-semibold">
-              ✨ Sprint 1 Completo - Teste agora! ✨
-            </p>
-            <p className="text-blue-700 text-sm mt-2">
-              Crie URLs, veja no dashboard e teste os redirecionamentos!
-            </p>
-          </div>
-        </div>
-
         {/* Footer */}
         <footer className="text-center mt-16 text-gray-600">
           <p className="mb-2">
-            Feito com 💚 para o público jovem brasileiro
+            Feito com 💚 pra quem tá sempre brotando por aí.
           </p>
           <div className="flex justify-center gap-4 text-sm">
-            <a href="https://github.com/Brota-la/monorepo" className="hover:text-green-600">GitHub</a>
-            <span>•</span>
             <a href="/dashboard" className="hover:text-green-600">Dashboard</a>
             <span>•</span>
             <a href="/login" className="hover:text-green-600">Login</a>

@@ -12,7 +12,7 @@ export default function SignOutButton() {
       onClick={handleSignOut}
       className="text-red-600 hover:text-red-700 font-medium transition-colors"
     >
-      Sair
+      Vou nessa, valeu!
     </button>
   )
 }
