@@ -46,8 +46,8 @@ export default function UrlCreator() {
         },
         body: JSON.stringify({
           destinationUrl: url,
-          // Only send customSlug if user is authenticated
-          customSlug: isAuthenticated && customSlug ? customSlug : undefined,
+          // Only send customSlug if user is authenticated, format it before sending
+          customSlug: isAuthenticated && customSlug ? formatAsSlug(customSlug) : undefined,
         }),
       })
 
@@ -116,7 +116,7 @@ export default function UrlCreator() {
                 type="text"
                 id="customSlug"
                 value={customSlug}
-                onChange={(e) => setCustomSlug(formatAsSlug(e.target.value))}
+                onChange={(e) => setCustomSlug(e.target.value)}
                 placeholder="Na festa da Carol"
                 className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 disabled={loading}
