@@ -95,16 +95,16 @@ export default function UrlCreator() {
               htmlFor="customSlug"
               className="block text-sm font-medium text-gray-700 mb-2"
             >
-              Slug personalizado (opcional)
+              Brota lá.... (opcional)
             </label>
             <div className="flex items-center gap-2">
-              <span className="text-gray-500">brota.la/</span>
+              <span className="text-gray-500"></span>
               <input
                 type="text"
                 id="customSlug"
                 value={customSlug}
                 onChange={(e) => setCustomSlug(e.target.value)}
-                placeholder="meu-link-legal"
+                placeholder="Na festa da Carol"
                 className="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"
                 disabled={loading}
               />
