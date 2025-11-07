@@ -55,7 +55,7 @@ function slugify(text: string): string {
 // Extrai palavras-chave relevantes do texto preservando conectores
 function extractKeywords(text: string, maxWords: number = 3): string[] {
   // Stop words que devemos ignorar (mas preservamos conectores importantes)
-  const stopWords = new Set([
+  const stopWords: Set<string> = new Set([
     // 'o', 'a', 'os', 'as', 'um', 'uma',
     // 'em', 'para', 'com', 'por', 'que', 'e',
     // 'ou', 'se', 'mais', 'muito', 'como', 'este', 'esse', 'aquele',
